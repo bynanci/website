@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storytelling — Nan Chun</title>
+  <meta name="description" content="產生二十個故事開頭只要幾秒鐘。逐一讀完，可能比親手寫一個還久。Storytelling 會先濾掉雷同的版本，讓作者專心判斷值得推敲的差異。">
+  <meta name="author" content="Nan Chun">
+  <meta name="theme-color" content="#f8f6ef">
+  <link rel="alternate" hreflang="zh-Hant" href="./">
+  <link rel="alternate" hreflang="en" href="../../storytelling/">
+  <link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+  <script>
+    // Apply the visitor's choice before the paper is painted.
+    try {
+      if (localStorage.getItem('bynanci-night') === 'true') document.documentElement.dataset.night = '';
+    } catch { /* Storage is optional, including in the offline edition. */ }
+  </script>
+  <link rel="preload" href="../../assets/paper.webp" as="image">
+  <link rel="preload" href="../../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  
+  <script defer src="../../assets/site.js"></script>
+  <script defer src="../../assets/ink.js"></script>
+</head>
+<body>
+  <main class="reading">
+    <header class="masthead">
+      
+        <a class="home" href="../">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>Nan Chun
+        </a>
+      
+      <div class="utilities">
+        
+          <span class="date">Rust · SKILL.md</span>
+        
+        <a class="language" href="../../storytelling/" lang="en"
+           aria-label="EN, switch to English">EN</a>
+        <button class="night-switch" hidden aria-pressed="false" aria-label="夜間模式">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="moon-icon">
+              <path d="M19.8 14.5A8.5 8.5 0 0 1 9.6 4.1a8.4 8.4 0 1 0 10.2 10.4Z"/>
+              <path d="M17 4v5m-2.5-2.5h5"/>
+            </g>
+            <g class="sun-icon">
+              <circle cx="12" cy="12" r="4.6"/>
+              <path d="M12 2v2.3M12 20v2.1M2 12h2.2M20 12h2M5 5l1.6 1.6M17.6 17.6l1.5 1.5M5 19l1.5-1.5M17.6 6.3 19 5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    
+      <article data-project="storytelling">
+        <h1><span aria-hidden="true" class="sketch storytelling"></span>Storytelling</h1>
+        
+        <p>產生二十個故事開頭只要幾秒鐘。逐一讀完，可能比親手寫一個還久。Storytelling 會先濾掉雷同的版本，讓作者專心判斷值得推敲的差異。</p>
+        
+          
+
+  <div class="demo pruning">
+    <div class="demo-head">
+      <label for="level">編輯限制</label>
+      <output for="level">12 / 12</output>
+    </div>
+    <input id="level" type="range" min="1" max="3" step="1" value="1">
+    <div class="readout" aria-live="polite">
+      <div>
+        <p>從十二種寫法開始，其中有些切入角度相近。</p>
+        <ul>
+          <li>速寫</li>
+        
+          <li>清單</li>
+        
+          <li>討論串</li>
+        
+          <li>新聞稿</li>
+        
+          <li>詩</li>
+        
+          <li>常見問答</li>
+        
+          <li>書信</li>
+        
+          <li>教學</li>
+        
+          <li>宣言</li>
+        
+          <li>回憶錄</li>
+        
+          <li>提案</li>
+        
+          <li>摘要</li>
+        </ul>
+      </div>
+      <div hidden>
+        <p>只保留適合個人故事的形式，移除重複的語氣。</p>
+        <ul><li>速寫</li><li>書信</li><li>回憶錄</li></ul>
+      </div>
+      <div hidden>
+        <p>以第一人稱對一個人說話。書信剛好符合這兩項限制。</p>
+        <ul><li>書信</li></ul>
+      </div>
+    </div>
+  </div>
+
+        
+        <h2>把選擇留給作者</h2>
+        <p>雙語的 SKILL.md 記錄編輯規則。兩個 Rust 套件 storytelling-core 與 storytelling-engine 負責執行，不必讀取檔案或呼叫外部服務。相同的輸入和限制，會得到相同的候選清單。</p><p>值得先想的是，這篇文章該寫成一封信，還是一則田野筆記？至於哪個形容詞更貼切，可以晚一點再想。</p>
+        
+          <a class="repository" href="https://github.com/bynanci/storytelling" target="_blank" rel="noopener noreferrer">
+            在 GitHub 查看原始碼<svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg>
+          </a>
+        
+      </article>
+      
+      <nav class="reading-links" aria-label="作品">
+        <a href="../#entry-storytelling">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+          作品
+        </a>
+        
+          <a class="next" href="../atelier/">
+            <span>Atelier</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+          </a>
+        
+      </nav>
+      <button class="to-top" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5"/>
+          <circle class="progress" cx="8" cy="8" r="6.5" pathLength="1"/>
+        </svg>
+        回頂端 ↑
+      </button>
+    
+  </main>
+</body>
+</html>

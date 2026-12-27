@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deterministic rendering — Nan Chun</title>
+  <meta name="description" content="In desktop video editors, floating-point drift between preview playback and final FFmpeg export erodes trust faster than any missing filter. If a cut lands one frame early on export, the timeline stops feeling physical.">
+  <meta name="author" content="Nan Chun">
+  <meta name="theme-color" content="#f8f6ef">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-Hant" href="../zh/essay-rendering/">
+  <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+  <script>
+    // Apply the visitor's choice before the paper is painted.
+    try {
+      if (localStorage.getItem('bynanci-night') === 'true') document.documentElement.dataset.night = '';
+    } catch { /* Storage is optional, including in the offline edition. */ }
+  </script>
+  <link rel="preload" href="../assets/paper.webp" as="image">
+  <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="../assets/site.css">
+  
+  <script defer src="../assets/site.js"></script>
+  <script defer src="../assets/ink.js"></script>
+</head>
+<body>
+  <main class="reading">
+    <header class="masthead">
+      
+        <a class="home" href="../">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>Nan Chun
+        </a>
+      
+      <div class="utilities">
+        
+          <span class="date">November 2026</span>
+        
+        <a class="language" href="../zh/essay-rendering/" lang="zh-Hant"
+           aria-label="繁中，切換至繁體中文">繁中</a>
+        <button class="night-switch" hidden aria-pressed="false" aria-label="Night mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="moon-icon">
+              <path d="M19.8 14.5A8.5 8.5 0 0 1 9.6 4.1a8.4 8.4 0 1 0 10.2 10.4Z"/>
+              <path d="M17 4v5m-2.5-2.5h5"/>
+            </g>
+            <g class="sun-icon">
+              <circle cx="12" cy="12" r="4.6"/>
+              <path d="M12 2v2.3M12 20v2.1M2 12h2.2M20 12h2M5 5l1.6 1.6M17.6 17.6l1.5 1.5M5 19l1.5-1.5M17.6 6.3 19 5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    
+      <article data-project="essay-rendering">
+        <h1>Deterministic rendering</h1>
+        <p class="subtitle">Frame-tick precision without subpixel jitter</p>
+        <p>In desktop video editors, floating-point drift between preview playback and final FFmpeg export erodes trust faster than any missing filter. If a cut lands one frame early on export, the timeline stops feeling physical.</p>
+        
+        <h2>Integer ticks over approximate seconds</h2>
+        <p>At 24 frames per second, the seventh frame starts at 6/24 of a second. I can store the frame index 6 and the time base 1/24. There is no need to add a rounded duration to the previous timestamp six times.</p><p>Representing every clip boundary, marker, and transition on an exact rational frame grid, paired with RGBA 4:4:4 compositing, turns preview fidelity into something we can verify frame by frame.</p>
+        
+          <footer class="signature" lang="en">
+            Nan Chun <img src="../assets/seal.svg" width="20" height="20" alt="">
+          </footer>
+        
+      </article>
+      
+      <nav class="reading-links" aria-label="Writing">
+        <a href="../#entry-essay-rendering">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+          Writing
+        </a>
+        
+          <a class="next" href="../essay-choices/">
+            <span>Reducing choices in the AI era</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+          </a>
+        
+      </nav>
+      <button class="to-top" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5"/>
+          <circle class="progress" cx="8" cy="8" r="6.5" pathLength="1"/>
+        </svg>
+        Top ↑
+      </button>
+    
+  </main>
+</body>
+</html>

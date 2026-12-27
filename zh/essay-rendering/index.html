@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>確定性算繪架構 — Nan Chun</title>
+  <meta name="description" content="在桌面影片編輯器裡，浮點誤差讓預覽和 FFmpeg 輸出逐漸偏離。這比少了任何一款濾鏡都更容易讓人失去信任。只要輸出的剪接點提早一格，時間軸就不再讓人覺得踏實。">
+  <meta name="author" content="Nan Chun">
+  <meta name="theme-color" content="#f8f6ef">
+  <link rel="alternate" hreflang="zh-Hant" href="./">
+  <link rel="alternate" hreflang="en" href="../../essay-rendering/">
+  <link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+  <script>
+    // Apply the visitor's choice before the paper is painted.
+    try {
+      if (localStorage.getItem('bynanci-night') === 'true') document.documentElement.dataset.night = '';
+    } catch { /* Storage is optional, including in the offline edition. */ }
+  </script>
+  <link rel="preload" href="../../assets/paper.webp" as="image">
+  <link rel="preload" href="../../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  
+  <script defer src="../../assets/site.js"></script>
+  <script defer src="../../assets/ink.js"></script>
+</head>
+<body>
+  <main class="reading">
+    <header class="masthead">
+      
+        <a class="home" href="../">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>Nan Chun
+        </a>
+      
+      <div class="utilities">
+        
+          <span class="date">2026 年 11 月</span>
+        
+        <a class="language" href="../../essay-rendering/" lang="en"
+           aria-label="EN, switch to English">EN</a>
+        <button class="night-switch" hidden aria-pressed="false" aria-label="夜間模式">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="moon-icon">
+              <path d="M19.8 14.5A8.5 8.5 0 0 1 9.6 4.1a8.4 8.4 0 1 0 10.2 10.4Z"/>
+              <path d="M17 4v5m-2.5-2.5h5"/>
+            </g>
+            <g class="sun-icon">
+              <circle cx="12" cy="12" r="4.6"/>
+              <path d="M12 2v2.3M12 20v2.1M2 12h2.2M20 12h2M5 5l1.6 1.6M17.6 17.6l1.5 1.5M5 19l1.5-1.5M17.6 6.3 19 5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    
+      <article data-project="essay-rendering">
+        <h1>確定性算繪架構</h1>
+        <p class="subtitle">精準對齊影格，避免次像素抖動</p>
+        <p>在桌面影片編輯器裡，浮點誤差讓預覽和 FFmpeg 輸出逐漸偏離。這比少了任何一款濾鏡都更容易讓人失去信任。只要輸出的剪接點提早一格，時間軸就不再讓人覺得踏實。</p>
+        
+        <h2>用整數刻度標記影格</h2>
+        <p>以每秒 24 格為例，第七格從第 6/24 秒開始。我只要記下影格索引 6 和時間基準 1/24，就不必把四捨五入後的影格長度連加六次。</p><p>把片段邊界、標記和轉場都對齊精確的有理數影格刻度，再搭配 RGBA 4:4:4 合成，我們就能逐格驗證預覽是否忠實呈現輸出的結果。</p>
+        
+          <footer class="signature" lang="en">
+            Nan Chun <img src="../../assets/seal.svg" width="20" height="20" alt="">
+          </footer>
+        
+      </article>
+      
+      <nav class="reading-links" aria-label="寫作">
+        <a href="../#entry-essay-rendering">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+          寫作
+        </a>
+        
+          <a class="next" href="../essay-choices/">
+            <span>在 AI 時代減少過多的選擇</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+          </a>
+        
+      </nav>
+      <button class="to-top" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5"/>
+          <circle class="progress" cx="8" cy="8" r="6.5" pathLength="1"/>
+        </svg>
+        回頂端 ↑
+      </button>
+    
+  </main>
+</body>
+</html>

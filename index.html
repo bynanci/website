@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nan Chun — bynanci</title>
+  <meta name="description" content="Front-end development, collaborative learning research, open-source software and writing by Nan Chun.">
+  <meta name="author" content="Nan Chun">
+  <meta name="theme-color" content="#f8f6ef">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-Hant" href="./zh/">
+  <link rel="icon" href="./assets/seal.svg" type="image/svg+xml">
+  <script>
+    // Apply the visitor's choice before the paper is painted.
+    try {
+      if (localStorage.getItem('bynanci-night') === 'true') document.documentElement.dataset.night = '';
+    } catch { /* Storage is optional, including in the offline edition. */ }
+  </script>
+  <link rel="preload" href="./assets/paper.webp" as="image">
+  <link rel="preload" href="./assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="./assets/site.css">
+  
+    <script defer src="./assets/film.js"></script>
+  
+  <script defer src="./assets/site.js"></script>
+  <script defer src="./assets/ink.js"></script>
+</head>
+<body data-paper="./assets/paper.webp" data-stamp="./assets/seal.svg">
+  <main class="index">
+    <header class="masthead">
+      
+        <div class="identity">
+          <h1>Nan Chun</h1>
+          <img class="seal" src="./assets/seal.svg" width="30" height="30" alt="">
+        </div>
+      
+      <div class="utilities">
+        
+          <time class="date" data-date></time>
+        
+        <a class="language" href="./zh/" lang="zh-Hant"
+           aria-label="繁中，切換至繁體中文">繁中</a>
+        <button class="night-switch" hidden aria-pressed="false" aria-label="Night mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="moon-icon">
+              <path d="M19.8 14.5A8.5 8.5 0 0 1 9.6 4.1a8.4 8.4 0 1 0 10.2 10.4Z"/>
+              <path d="M17 4v5m-2.5-2.5h5"/>
+            </g>
+            <g class="sun-icon">
+              <circle cx="12" cy="12" r="4.6"/>
+              <path d="M12 2v2.3M12 20v2.1M2 12h2.2M20 12h2M5 5l1.6 1.6M17.6 17.6l1.5 1.5M5 19l1.5-1.5M17.6 6.3 19 5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    
+      <p class="introduction">
+  
+    I design and build interfaces in Taipei.<br>
+    My <a href="#research">eye-tracking research</a> led me to ask, <em>What catches your eye first?</em>
+  
+</p>
+
+<div class="frontispiece">
+  <button class="cat" disabled aria-haspopup="dialog" aria-controls="film"
+          aria-label="Play Taipei, in 36 frames">
+    <span class="ink-wash">
+      <img class="landscape" src="./assets/river.webp" alt="A black cat watches a train cross a river in the mist"
+           width="2172" height="724" fetchpriority="high">
+      <svg class="moonlight" viewBox="0 0 2172 724" aria-hidden="true">
+        <defs>
+          <radialGradient id="moon-glow">
+            <stop stop-color="#ffe1a5" stop-opacity=".6"/>
+            <stop offset=".36" stop-color="#ebc984" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#e7be87" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="765" cy="297" r="162" fill="url(#moon-glow)"/>
+        <circle cx="765" cy="297" r="30" fill="#ffe3ac"/>
+        <g fill="#f5dfb1" opacity=".82">
+          
+            <circle cx="178" cy="150" r="2"/>
+          
+            <circle cx="471" cy="207" r="2"/>
+          
+            <circle cx="515" cy="133" r="1.6"/>
+          
+            <circle cx="631" cy="174" r="2.4"/>
+          
+            <circle cx="730" cy="102" r="1.6"/>
+          
+            <circle cx="902" cy="175" r="2"/>
+          
+            <circle cx="975" cy="85" r="1.3"/>
+          
+            <circle cx="1120" cy="248" r="2.5"/>
+          
+            <circle cx="1286" cy="166" r="2"/>
+          
+            <circle cx="1330" cy="242" r="1.5"/>
+          
+            <circle cx="1459" cy="102" r="2.5"/>
+          
+            <circle cx="1577" cy="185" r="1.4"/>
+          
+            <circle cx="1819" cy="99" r="2"/>
+          
+            <circle cx="1164" cy="124" r="1.5"/>
+          
+        </g>
+        <path d="M598 450h4m10 0h5m6 0h5m6 0h5m7 0h4m22 0h4m7 0h5m7 0h5m6 0h5m9 0h4m8 1h4M282 436h4m5 0h3m23 1h3"
+              stroke="#ffd590" stroke-width="4.5"/>
+        <path d="M726 514h31m9-1h9m-68 12h27m6 0h21m-34 6h57m-78 7h33m6 2h20m-64 9h32m-7 7h32m-11 7h27m-54 5h13m-3 11h17"
+              stroke="#f1cd8b" stroke-linecap="round" stroke-width="3" opacity=".64"/>
+      </svg>
+    </span>
+    <span class="caption" aria-hidden="true">
+      <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1.25 10 6l-8 4.75Z"/></svg>
+      Taipei, in 36 frames
+      <span class="frame-number">01A</span>
+    </span>
+  </button>
+  <button class="try-ink" aria-haspopup="dialog" aria-controls="ink" hidden>
+    <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="m6 12 9.9-10a1.4 1.4 0 0 1 2 2L8 14Z"/>
+      <path d="m8.6 9.4 2 2M6 12c-4.5-.4-2 4.1-4.9 5.5 4.8.6 6.8-.8 6.9-3.5"/>
+    </svg>
+    Try ink
+  </button>
+</div>
+
+<section id="work" class="background">
+  <h2>Work</h2>
+  <ul>
+    <li>
+      <details data-note="telecom">
+        <summary class="line">
+          <span class="entry">
+    <span class="name">Chunghwa Telecom</span>
+    <span class="summary">Frontend Web Developer</span>
+  </span>
+          <span class="meta"><time datetime="2021-02">Feb 2021</time> – Present</span>
+        </summary>
+        <div class="notes">
+          <p class="meta">Full-time · Da’an, Taipei</p>
+          <p>I work on UI/UX for Chunghwa Telecom’s internal customer relationship management (CRM) system. When I redesign a screen, I start by asking what a salesperson needs to see first to decide what to do next.</p>
+          <p>I design and build UI components with Vue, maintain existing features, refactor code and upgrade the front-end stack. I also plan and design AI features.</p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details data-note="assistant">
+        <summary class="line">
+          <span class="entry">
+    <span class="name">National Central University</span>
+    <span class="summary">Research Study Assistant</span>
+  </span>
+          <span class="meta"><time datetime="2018-07">Jul 2018</time> – <time datetime="2020-08">Aug 2020</time></span>
+        </summary>
+        <div class="notes">
+          <p class="meta">Graduate Institute of Network Learning Technology · Taoyuan</p>
+          <p>I worked on <a href="https://cosci.tw/" target="_blank" rel="noopener noreferrer">CoSci<svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg></a>, an online learning platform, while studying how pairs of students solve problems together on screen.</p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <a class="line" target="_blank" rel="noopener noreferrer" href="https://github.com/bynanci">
+        <span class="entry">
+    <span class="name">bynanci</span>
+    <span class="summary">independent open-source studio</span>
+  </span>
+        <span class="meta">Ongoing</span><svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section id="education" class="background">
+  <h2>Education</h2>
+  <div>
+    <h3 class="line">
+      <span class="name">National Central University</span>
+      <span class="meta">Taoyuan, Taiwan</span>
+    </h3>
+    <ul>
+      <li>
+        <details data-note="research">
+          <summary class="line">
+            <span class="entry">
+    <span class="name">Master’s</span>
+    <span class="summary">Network Learning Technology</span>
+  </span>
+            <span class="meta"><time datetime="2018">2018</time> – <time datetime="2020">2020</time></span>
+          </summary>
+          <div class="notes research" id="research" tabindex="-1">
+            <p>When two students solve a problem online and one points with the cursor, does the other look in the same place?</p>
+            <p>I matched eye-tracking data with conversations between students. Across different modes of collaboration, I studied how pairs guided each other’s attention and solved problems together.</p>
+            <p>I conducted this research in the <span lang="en">Interactive Technology and Learning Lab</span> under the supervision of <span class="advisor">Prof. Chen-Chung Liu.</span></p>
+            <p class="thesis"><span class="meta">Master’s thesis</span>
+              <cite lang="en">The analysis of the effect of mutual attention awareness through the mouse cursor on online collaborative learning</cite>
+            </p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <div class="line">
+          <span class="entry">
+    <span class="name">Bachelor’s</span>
+    <span class="summary">Computer Science</span>
+  </span>
+          <span class="meta"><time datetime="2014">2014</time> – <time datetime="2018">2018</time></span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="software">
+  <h2>Software</h2>
+  <ul>
+    
+      <li class="project" data-project="open-film">
+        <div class="product-row">
+          <a class="line product" id="entry-open-film" href="open-film/">
+            <span aria-hidden="true" class="sketch open-film"></span>
+            <span class="name">OpenFilm</span>
+            <span class="summary">a local-first video editor</span>
+            <span class="meta">v0.4.0</span>
+          </a>
+          <button class="try" hidden aria-controls="preview-open-film" aria-expanded="false">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path class="begin" d="M4 2.5 13 8l-9 5.5Z"/>
+              <path class="end" d="m3 3 10 10M13 3 3 13"/>
+            </svg>
+            <span class="begin">Try</span>
+            <span class="end">Hide</span>
+            <span class="visually-hidden">OpenFilm</span>
+          </button>
+        </div>
+        <div id="preview-open-film" class="preview" hidden>
+          <template>
+            
+
+  <div class="demo beats">
+    <svg class="scene" viewBox="0 0 720 308" role="img"
+     aria-label="An illustrated train crossing the river beneath Taipei 101 at sunset">
+  <defs>
+    <filter id="open-film-haze" x="-5%" y="-25%" width="110%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency=".065 .14" numOctaves="4" result="wash"/>
+      <feDisplacementMap in="SourceGraphic" in2="wash" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".8"/>
+    </filter>
+    <filter id="open-film-edge-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence baseFrequency=".34" numOctaves="2" type="fractalNoise" result="edge"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="open-film-printed" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <linearGradient id="open-film-fog" x2="0" y2="1">
+      <stop stop-color="#eedfc2" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#f9f7ed" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#e7dfce" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="open-film-sky" x2="0" y2="1">
+      <stop stop-color="#ced1cb"/><stop offset=".6" stop-color="#f1ebdc"/><stop offset="1" stop-color="#dbba91"/>
+    </linearGradient>
+    <linearGradient id="open-film-night" x2="0" y2="1">
+      <stop stop-color="#1b2632"/><stop offset=".45" stop-color="#2c3e4f"/><stop offset=".79" stop-color="#67788b"/>
+    </linearGradient>
+    <linearGradient id="open-film-water" x2="0" y2="1">
+      <stop stop-color="#ddd2b9"/><stop offset="1" stop-color="#92938c"/>
+    </linearGradient>
+    <linearGradient id="open-film-twilight" x2="0" y2="1">
+      <stop stop-color="#4b6378"/><stop offset="1" stop-color="#2c3e4f"/>
+    </linearGradient>
+    <pattern id="open-film-stars" width="170" height="76" patternUnits="userSpaceOnUse" fill="#eae5da">
+      <circle cx="7" cy="20" r=".8"/><circle cx="98" cy="56" r=".85"/><circle cx="136" cy="7" r=".65"/>
+      <circle cx="23" cy="60" r=".45"/><circle cx="42" cy="32" r=".55"/><circle cx="162" cy="41" r=".5"/>
+    </pattern>
+    <pattern id="open-film-windows" width="38" height="36" patternUnits="userSpaceOnUse" fill="#c7a86b">
+      <path d="M4 6h4v2H4zm8 0h3v2h-3zm9 8h9v2h-9zM8 30h6v2H8zm19-6h4v2h-4z"/>
+    </pattern>
+    <path id="open-film-blocks" d="M0 220v-36h30v-8h20v-14h23v20h21v4h28v-12h14v-18h10v-5h13v25h26v10h13v-24h14v-5h3v5h6v5h14v14h40v8h29v-9h16v-18h11v-30h7v-4h9v4h6v43h7v-18h13v18h9v-15h25v13h27v-34h19v14h18v34h27v-10h16v-10h15v-29h22v31h9v3h15v-30h19v-6h9v6h8v42h25v-29h21v10h13v-20h10v31h14v-9h21v-11h15v64Z"/>
+    <g id="open-film-tower">
+      <path d="M-14 185l5-58h18l5 58zM-12 125l3 7H9l3-7z"/>
+      
+        <path d="M-10 118h20l-2 10H-8z"/>
+        <path d="M-9 119H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 109h20l-2 10H-8z"/>
+        <path d="M-9 110H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 100h20l-2 10H-8z"/>
+        <path d="M-9 101H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 91h20l-2 10H-8z"/>
+        <path d="M-9 92H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 82h20l-2 10H-8z"/>
+        <path d="M-9 83H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 73h20l-2 10H-8z"/>
+        <path d="M-9 74H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 64h20l-2 10H-8z"/>
+        <path d="M-9 65H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 55h20l-2 10H-8z"/>
+        <path d="M-9 56H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+      <path d="M-7 55V41h4V32h2V16h2v16h2v9h4v14z"/>
+      <path d="M-7 44h14M-7 49h14" stroke="#c7a86b" stroke-width="1.2"/>
+      <circle cx="0" cy="16" r="1.5" fill="#c7a86b"/>
+    </g>
+    <g id="open-film-car">
+      <rect width="100" height="23" fill="#d5cdbb" rx="3"/>
+      <path fill="#8c5743" d="M0 14h100v7H0z"/>
+      <rect width="100" height="23" rx="3" fill="#2c3e4f" style="opacity:calc(var(--night) * .92)"/>
+      <path fill="#2c3e4f" d="M4 4h9v8H4zm15 0h5v8h-5zm7 0h5v8h-5zm11 0h12v8H37zm14 0h12v8H51zm18 0h5v8h-5zm7 0h5v8h-5zm11 0h9v8h-9z"/>
+      <path fill="#eed49a" style="opacity:var(--night)" d="M5 5h7v6H5zm15 0h3v5h-3zm18 0h10v6H38zm14 0h10v6H52zm18 0h3v6h-3zm18 0h7v6h-7z"/>
+      <path stroke="#c7a86b" opacity=".6" d="M3 1h94"/>
+      <path fill="#1b2632" d="M6-2h22v2H6zm35-1h42v3H41zm-32 25h14v3H9zm64 0h15v3H73z"/>
+    </g>
+    <pattern id="open-film-bridge" width="144" height="88" y="226" patternUnits="userSpaceOnUse">
+      <path fill="#19202a" d="M0 0h144v4h-40q-23 2-23 15l3 66H59l4-66Q62 6 42 4H0z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#open-film-sky)" d="M0 0h720v308H0z"/>
+  <g class="night">
+    <path fill="url(#open-film-night)" d="M0 0h720v308H0z"/>
+    <path fill="url(#open-film-stars)" d="M0 0h720v125H0z"/>
+  </g>
+  <circle class="sun" fill="#cc6249" fill-opacity=".91" cx="232" cy="87" r="27"/>
+  <g filter="url(#open-film-haze)">
+  <g class="clouds" fill="#f7f1de" opacity=".62">
+    <path d="M-70 67h230l-35-3-36-2-13-5-31 1-44-6-71 8zM187 92h132l-34-4-19 1-21-3-15 2-21-2zM560 70h230V48l-65 3-30 6-66 3-22 6zM330 42h105l-23-4-19 1-20-3-12 4z"/>
+    <path d="M-80 72h123v1H-80zm302 24h49v1h-49zm380-22h61v1h-61zM380 46h22v1h-22z"/>
+  </g>
+  <path class="mountains" opacity=".34" d="M0 93l23 2 16-9 30 14 14-4 35 17 15-6 21 6 16 13 20 2 27 18 20-3 25 8 32-19 11 3 19-10 57 20 29-13 9 3 22-12 26 2 46-19 30 4 34-14 16 3 28-8 31-1 24-15 19 3 25-17v162H0z"/>
+  <path class="ridges" opacity=".43" d="M0 117l19-4 41 16 15-1 44 11 23 10 18-2 46 16 59 6 43-8 30-12 17 3 36-9 21-11 22 4 23-5 48 8 28-10 18 3 24-12 51 4 50-21 13 3 41-17v120H0z"/>
+  <path fill="url(#open-film-fog)" class="mist" d="M0 95h720v100H0z"/>
+  </g>
+  <g class="city" filter="url(#open-film-edge-ink)">
+    <use href="#open-film-blocks" opacity=".55" transform="translate(700,35) scale(-1 .9)"/>
+    <use href="#open-film-tower" x="497"/>
+    <use href="#open-film-blocks"/>
+    <use href="#open-film-blocks" fill="url(#open-film-windows)" class="lights"/>
+  </g>
+  <path fill="url(#open-film-water)" d="M0 208h720v100H0z"/>
+  <path class="night" fill="url(#open-film-twilight)" d="M0 208h720v100H0z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#dfcc9d" opacity=".66" stroke-width="2" d="M87 242h10m34 7h27m29-7h21m-32 26h72m53 3h44m18-24h30m98 42h24m78-23h47m-7-13h59m-306 45h33"/>
+    <path stroke="#4b6378" opacity=".6" stroke-width="2" d="M0 268h125m30 15h61m121 10h45m62-38h81m65 22h145m-232 22h100M38 251h24m220-2h24"/>
+    <path class="glint" stroke="#f3dfae" stroke-width="2.8" d="M228 244h40m-12 6h23m-53 4h32m-15 7h22m-46 6h11m1 9h45m-18 6h34m-66 8h27m27 4h18m-60 7h41"/>
+  </g>
+  <g class="train-reflection" transform="translate(18 0)">
+    
+      <path transform="translate(0 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+      <path transform="translate(102 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+      <path transform="translate(204 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+  </g>
+  <g class="train" transform="translate(18 190)">
+    <use href="#open-film-car"/><use href="#open-film-car" x="102"/><use href="#open-film-car" x="204"/>
+  </g>
+  <g filter="url(#open-film-edge-ink)">
+    <path fill="#19202a" d="M0 214h720v13H0z"/>
+    <path stroke="#687070" d="M0 219h720"/>
+    <rect width="720" height="84" y="226" fill="url(#open-film-bridge)"/>
+  </g>
+  <g stroke="#19202a" fill="none">
+    
+      <path d="M43 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M-122 163q82 18 165 0"/>
+    
+      <path d="M208 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M43 163q82 18 165 0"/>
+    
+      <path d="M373 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M208 163q82 18 165 0"/>
+    
+      <path d="M538 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M373 163q82 18 165 0"/>
+    
+      <path d="M703 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M538 163q82 18 165 0"/>
+    
+    <path d="M0 180h720"/>
+  </g>
+  <g fill="#111b24" filter="url(#open-film-edge-ink)">
+  <path d="M0 246l10 3 5 6 14-2 17 15 29 4 20 10 34 6 55 20H0zM720 254l-30 2-11 8-17-1-30 13-26 1-25 9-17-2-57 24h213Z"/>
+  <path d="M18 261q-2-13-12-24 12 9 15 22 1-11 6-17l-2 19 24-15q-19 15-21 19zm11 3q10-11 23-12-14 5-21 17zm29 9q-1-12-7-17 8 3 10 15 1-11 10-18l-7 16 22-8-20 13zm595 0q11-19 24-22-14 10-18 23zm21-4q9-18 22-24-9 8-10 24z"/>
+  <path d="M574 286q-6-9-1-21l2-9-4-5-4-2 3-3-1-9 7 5 7-1 6-6-1 11-1 5c0 4 10 8 12 17q3 9-2 16l-12 3z"/>
+  <path fill="none" stroke="#111b24" stroke-width="4" stroke-linecap="round" d="M585 282c-12 2-16 7-28 7-15 0-17-15-6-15"/>
+  <path fill="none" stroke="#111b24" stroke-width=".85" d="m571 250-12-3m12 4-11 1m11 0-9 3"/>
+  </g>
+  <g class="birds" stroke="#3c3a35" fill="none" stroke-width="1.6" stroke-linecap="round">
+    <g transform="translate(130 91)"><path d="M-7-4q5-1 7 4 3-5 8-4"/></g>
+    <g transform="translate(152 77)"><path d="M-9-4q6 0 9 4 4-6 11-5"/></g>
+    <g transform="translate(110 82)"><path d="M-6-2q4-1 6 2 3-4 6-3"/></g>
+  </g>
+  <rect width="720" height="308" filter="url(#open-film-printed)" opacity=".22" style="mix-blend-mode:soft-light"/>
+</svg>
+
+    <div class="demo-head">
+      <span>Story beats</span>
+      <output>00:00:04.12 · 24 fps</output>
+    </div>
+    <div class="switches" role="group" aria-label="Select a story beat">
+      
+        <button aria-pressed="true">Arrival</button>
+      
+        <button aria-pressed="false">Stillness</button>
+      
+        <button aria-pressed="false">Motion</button>
+      
+        <button aria-pressed="false">Resolve</button>
+      
+    </div>
+    <div class="readout" aria-live="polite">
+      <p data-time="04.12">Three clips line up on the frame grid. Their original files stay untouched.</p>
+      <p hidden data-time="13.06">The room tone sits on a separate track and carries across the cut.</p>
+      <p hidden data-time="26.18">Trim 14 frames to tighten the rhythm. The previous edit stays in the revision history.</p>
+      <p hidden data-time="41.00">Export the finished story as an MP4, or take the timeline into DaVinci Resolve with OpenTimelineIO.</p>
+    </div>
+  </div>
+
+            <a href="open-film/" class="more">About OpenFilm
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+            </a>
+          </template>
+        </div>
+      </li>
+    
+      <li class="project" data-project="storytelling">
+        <div class="product-row">
+          <a class="line product" id="entry-storytelling" href="storytelling/">
+            <span aria-hidden="true" class="sketch storytelling"></span>
+            <span class="name">Storytelling</span>
+            <span class="summary">a deterministic narrative engine</span>
+            <span class="meta">Rust</span>
+          </a>
+          <button class="try" hidden aria-controls="preview-storytelling" aria-expanded="false">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path class="begin" d="M4 2.5 13 8l-9 5.5Z"/>
+              <path class="end" d="m3 3 10 10M13 3 3 13"/>
+            </svg>
+            <span class="begin">Try</span>
+            <span class="end">Hide</span>
+            <span class="visually-hidden">Storytelling</span>
+          </button>
+        </div>
+        <div id="preview-storytelling" class="preview" hidden>
+          <template>
+            
+
+  <div class="demo pruning">
+    <div class="demo-head">
+      <label for="level">Editorial constraints</label>
+      <output for="level">12 / 12</output>
+    </div>
+    <input id="level" type="range" min="1" max="3" step="1" value="1">
+    <div class="readout" aria-live="polite">
+      <div>
+        <p>Start with twelve possible ways to tell the story. Several take the same approach.</p>
+        <ul>
+          <li>Vignette</li>
+        
+          <li>List</li>
+        
+          <li>Thread</li>
+        
+          <li>Press release</li>
+        
+          <li>Poem</li>
+        
+          <li>FAQ</li>
+        
+          <li>Letter</li>
+        
+          <li>Tutorial</li>
+        
+          <li>Manifesto</li>
+        
+          <li>Memoir</li>
+        
+          <li>Pitch</li>
+        
+          <li>Summary</li>
+        </ul>
+      </div>
+      <div hidden>
+        <p>Keep the formats that can tell a personal story. Remove the overlapping voices.</p>
+        <ul><li>Vignette</li><li>Letter</li><li>Memoir</li></ul>
+      </div>
+      <div hidden>
+        <p>Write to one person, in the first person. A letter fits both constraints.</p>
+        <ul><li>Letter</li></ul>
+      </div>
+    </div>
+  </div>
+
+            <a href="storytelling/" class="more">About Storytelling
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+            </a>
+          </template>
+        </div>
+      </li>
+    
+      <li class="project" data-project="atelier">
+        <div class="product-row">
+          <a class="line product" id="entry-atelier" href="atelier/">
+            <span aria-hidden="true" class="sketch atelier"></span>
+            <span class="name">Atelier</span>
+            <span class="summary">visual direction from art history</span>
+            <span class="meta">Skill</span>
+          </a>
+          <button class="try" hidden aria-controls="preview-atelier" aria-expanded="false">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path class="begin" d="M4 2.5 13 8l-9 5.5Z"/>
+              <path class="end" d="m3 3 10 10M13 3 3 13"/>
+            </svg>
+            <span class="begin">Try</span>
+            <span class="end">Hide</span>
+            <span class="visually-hidden">Atelier</span>
+          </button>
+        </div>
+        <div id="preview-atelier" class="preview" hidden>
+          <template>
+            
+
+  <div class="demo comparison">
+    <div class="switches" role="group" aria-label="Color studies">
+      <button aria-pressed="true">Paper &amp; ink</button>
+      <button aria-pressed="false">Night river</button>
+    </div>
+    <div class="readout" aria-live="polite">
+      
+        <div class="river" >
+          
+            <span class="study-paper"><img class="landscape" width="2172" height="724" src="./assets/river.webp"
+                 alt="Unpainted water between two ink-wash banks"></span>
+            <p>Leave the river unpainted. The gap between the train and the near bank lets the paper become water.</p>
+          
+          <div class="pigments">
+            
+              <span style="--pigment: #E7DFCE">#E7DFCE</span>
+            
+              <span style="--pigment: #CBC2AF">#CBC2AF</span>
+            
+              <span style="--pigment: #6E6A60">#6E6A60</span>
+            
+              <span style="--pigment: #3C3A35">#3C3A35</span>
+            
+          </div>
+          <div class="palette-actions">
+            <a class="credit" href="https://digitalarchive.npm.gov.tw/Collection/Detail/610?dep=P" target="_blank" rel="noopener noreferrer">Ni Zan, Rongxi Studio, 1372 · National Palace Museum, Taipei<svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg></a>
+            <button class="copy-css" data-copy="css-river">Copy CSS</button>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <pre id="css-river" hidden>/* Ni Zan, Rongxi Studio, 1372 · National Palace Museum, Taipei
+   https://digitalarchive.npm.gov.tw/Collection/Detail/610?dep=P
+   Adapted from https://github.com/bynanci/atelier · https://creativecommons.org/licenses/by/4.0/ */
+:root {
+  --atelier-surface: #E7DFCE;
+  --atelier-muted: #CBC2AF;
+  --atelier-accent: #6E6A60;
+  --atelier-ink: #3C3A35;
+  --atelier-hairline: #C5BEAF;
+}</pre>
+        </div>
+      
+        <div class="nocturne" hidden>
+          
+            <svg class="scene" viewBox="0 0 720 308" role="img"
+     aria-label="An illustrated train crossing the river beneath Taipei 101 at sunset">
+  <defs>
+    <filter id="atelier-haze" x="-5%" y="-25%" width="110%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency=".065 .14" numOctaves="4" result="wash"/>
+      <feDisplacementMap in="SourceGraphic" in2="wash" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".8"/>
+    </filter>
+    <filter id="atelier-edge-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence baseFrequency=".34" numOctaves="2" type="fractalNoise" result="edge"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="atelier-printed" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <linearGradient id="atelier-fog" x2="0" y2="1">
+      <stop stop-color="#eedfc2" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#f9f7ed" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#e7dfce" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="atelier-sky" x2="0" y2="1">
+      <stop stop-color="#ced1cb"/><stop offset=".6" stop-color="#f1ebdc"/><stop offset="1" stop-color="#dbba91"/>
+    </linearGradient>
+    <linearGradient id="atelier-night" x2="0" y2="1">
+      <stop stop-color="#1b2632"/><stop offset=".45" stop-color="#2c3e4f"/><stop offset=".79" stop-color="#67788b"/>
+    </linearGradient>
+    <linearGradient id="atelier-water" x2="0" y2="1">
+      <stop stop-color="#ddd2b9"/><stop offset="1" stop-color="#92938c"/>
+    </linearGradient>
+    <linearGradient id="atelier-twilight" x2="0" y2="1">
+      <stop stop-color="#4b6378"/><stop offset="1" stop-color="#2c3e4f"/>
+    </linearGradient>
+    <pattern id="atelier-stars" width="170" height="76" patternUnits="userSpaceOnUse" fill="#eae5da">
+      <circle cx="7" cy="20" r=".8"/><circle cx="98" cy="56" r=".85"/><circle cx="136" cy="7" r=".65"/>
+      <circle cx="23" cy="60" r=".45"/><circle cx="42" cy="32" r=".55"/><circle cx="162" cy="41" r=".5"/>
+    </pattern>
+    <pattern id="atelier-windows" width="38" height="36" patternUnits="userSpaceOnUse" fill="#c7a86b">
+      <path d="M4 6h4v2H4zm8 0h3v2h-3zm9 8h9v2h-9zM8 30h6v2H8zm19-6h4v2h-4z"/>
+    </pattern>
+    <path id="atelier-blocks" d="M0 220v-36h30v-8h20v-14h23v20h21v4h28v-12h14v-18h10v-5h13v25h26v10h13v-24h14v-5h3v5h6v5h14v14h40v8h29v-9h16v-18h11v-30h7v-4h9v4h6v43h7v-18h13v18h9v-15h25v13h27v-34h19v14h18v34h27v-10h16v-10h15v-29h22v31h9v3h15v-30h19v-6h9v6h8v42h25v-29h21v10h13v-20h10v31h14v-9h21v-11h15v64Z"/>
+    <g id="atelier-tower">
+      <path d="M-14 185l5-58h18l5 58zM-12 125l3 7H9l3-7z"/>
+      
+        <path d="M-10 118h20l-2 10H-8z"/>
+        <path d="M-9 119H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 109h20l-2 10H-8z"/>
+        <path d="M-9 110H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 100h20l-2 10H-8z"/>
+        <path d="M-9 101H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 91h20l-2 10H-8z"/>
+        <path d="M-9 92H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 82h20l-2 10H-8z"/>
+        <path d="M-9 83H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 73h20l-2 10H-8z"/>
+        <path d="M-9 74H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 64h20l-2 10H-8z"/>
+        <path d="M-9 65H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 55h20l-2 10H-8z"/>
+        <path d="M-9 56H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+      <path d="M-7 55V41h4V32h2V16h2v16h2v9h4v14z"/>
+      <path d="M-7 44h14M-7 49h14" stroke="#c7a86b" stroke-width="1.2"/>
+      <circle cx="0" cy="16" r="1.5" fill="#c7a86b"/>
+    </g>
+    <g id="atelier-car">
+      <rect width="100" height="23" fill="#d5cdbb" rx="3"/>
+      <path fill="#8c5743" d="M0 14h100v7H0z"/>
+      <rect width="100" height="23" rx="3" fill="#2c3e4f" style="opacity:calc(var(--night) * .92)"/>
+      <path fill="#2c3e4f" d="M4 4h9v8H4zm15 0h5v8h-5zm7 0h5v8h-5zm11 0h12v8H37zm14 0h12v8H51zm18 0h5v8h-5zm7 0h5v8h-5zm11 0h9v8h-9z"/>
+      <path fill="#eed49a" style="opacity:var(--night)" d="M5 5h7v6H5zm15 0h3v5h-3zm18 0h10v6H38zm14 0h10v6H52zm18 0h3v6h-3zm18 0h7v6h-7z"/>
+      <path stroke="#c7a86b" opacity=".6" d="M3 1h94"/>
+      <path fill="#1b2632" d="M6-2h22v2H6zm35-1h42v3H41zm-32 25h14v3H9zm64 0h15v3H73z"/>
+    </g>
+    <pattern id="atelier-bridge" width="144" height="88" y="226" patternUnits="userSpaceOnUse">
+      <path fill="#19202a" d="M0 0h144v4h-40q-23 2-23 15l3 66H59l4-66Q62 6 42 4H0z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#atelier-sky)" d="M0 0h720v308H0z"/>
+  <g class="night">
+    <path fill="url(#atelier-night)" d="M0 0h720v308H0z"/>
+    <path fill="url(#atelier-stars)" d="M0 0h720v125H0z"/>
+  </g>
+  <circle class="sun" fill="#cc6249" fill-opacity=".91" cx="232" cy="87" r="27"/>
+  <g filter="url(#atelier-haze)">
+  <g class="clouds" fill="#f7f1de" opacity=".62">
+    <path d="M-70 67h230l-35-3-36-2-13-5-31 1-44-6-71 8zM187 92h132l-34-4-19 1-21-3-15 2-21-2zM560 70h230V48l-65 3-30 6-66 3-22 6zM330 42h105l-23-4-19 1-20-3-12 4z"/>
+    <path d="M-80 72h123v1H-80zm302 24h49v1h-49zm380-22h61v1h-61zM380 46h22v1h-22z"/>
+  </g>
+  <path class="mountains" opacity=".34" d="M0 93l23 2 16-9 30 14 14-4 35 17 15-6 21 6 16 13 20 2 27 18 20-3 25 8 32-19 11 3 19-10 57 20 29-13 9 3 22-12 26 2 46-19 30 4 34-14 16 3 28-8 31-1 24-15 19 3 25-17v162H0z"/>
+  <path class="ridges" opacity=".43" d="M0 117l19-4 41 16 15-1 44 11 23 10 18-2 46 16 59 6 43-8 30-12 17 3 36-9 21-11 22 4 23-5 48 8 28-10 18 3 24-12 51 4 50-21 13 3 41-17v120H0z"/>
+  <path fill="url(#atelier-fog)" class="mist" d="M0 95h720v100H0z"/>
+  </g>
+  <g class="city" filter="url(#atelier-edge-ink)">
+    <use href="#atelier-blocks" opacity=".55" transform="translate(700,35) scale(-1 .9)"/>
+    <use href="#atelier-tower" x="497"/>
+    <use href="#atelier-blocks"/>
+    <use href="#atelier-blocks" fill="url(#atelier-windows)" class="lights"/>
+  </g>
+  <path fill="url(#atelier-water)" d="M0 208h720v100H0z"/>
+  <path class="night" fill="url(#atelier-twilight)" d="M0 208h720v100H0z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#dfcc9d" opacity=".66" stroke-width="2" d="M87 242h10m34 7h27m29-7h21m-32 26h72m53 3h44m18-24h30m98 42h24m78-23h47m-7-13h59m-306 45h33"/>
+    <path stroke="#4b6378" opacity=".6" stroke-width="2" d="M0 268h125m30 15h61m121 10h45m62-38h81m65 22h145m-232 22h100M38 251h24m220-2h24"/>
+    <path class="glint" stroke="#f3dfae" stroke-width="2.8" d="M228 244h40m-12 6h23m-53 4h32m-15 7h22m-46 6h11m1 9h45m-18 6h34m-66 8h27m27 4h18m-60 7h41"/>
+  </g>
+  <g class="train-reflection" transform="translate(18 0)">
+    
+      <path transform="translate(0 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+      <path transform="translate(102 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+      <path transform="translate(204 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+  </g>
+  <g class="train" transform="translate(18 190)">
+    <use href="#atelier-car"/><use href="#atelier-car" x="102"/><use href="#atelier-car" x="204"/>
+  </g>
+  <g filter="url(#atelier-edge-ink)">
+    <path fill="#19202a" d="M0 214h720v13H0z"/>
+    <path stroke="#687070" d="M0 219h720"/>
+    <rect width="720" height="84" y="226" fill="url(#atelier-bridge)"/>
+  </g>
+  <g stroke="#19202a" fill="none">
+    
+      <path d="M43 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M-122 163q82 18 165 0"/>
+    
+      <path d="M208 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M43 163q82 18 165 0"/>
+    
+      <path d="M373 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M208 163q82 18 165 0"/>
+    
+      <path d="M538 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M373 163q82 18 165 0"/>
+    
+      <path d="M703 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M538 163q82 18 165 0"/>
+    
+    <path d="M0 180h720"/>
+  </g>
+  <g fill="#111b24" filter="url(#atelier-edge-ink)">
+  <path d="M0 246l10 3 5 6 14-2 17 15 29 4 20 10 34 6 55 20H0zM720 254l-30 2-11 8-17-1-30 13-26 1-25 9-17-2-57 24h213Z"/>
+  <path d="M18 261q-2-13-12-24 12 9 15 22 1-11 6-17l-2 19 24-15q-19 15-21 19zm11 3q10-11 23-12-14 5-21 17zm29 9q-1-12-7-17 8 3 10 15 1-11 10-18l-7 16 22-8-20 13zm595 0q11-19 24-22-14 10-18 23zm21-4q9-18 22-24-9 8-10 24z"/>
+  <path d="M574 286q-6-9-1-21l2-9-4-5-4-2 3-3-1-9 7 5 7-1 6-6-1 11-1 5c0 4 10 8 12 17q3 9-2 16l-12 3z"/>
+  <path fill="none" stroke="#111b24" stroke-width="4" stroke-linecap="round" d="M585 282c-12 2-16 7-28 7-15 0-17-15-6-15"/>
+  <path fill="none" stroke="#111b24" stroke-width=".85" d="m571 250-12-3m12 4-11 1m11 0-9 3"/>
+  </g>
+  <g class="birds" stroke="#3c3a35" fill="none" stroke-width="1.6" stroke-linecap="round">
+    <g transform="translate(130 91)"><path d="M-7-4q5-1 7 4 3-5 8-4"/></g>
+    <g transform="translate(152 77)"><path d="M-9-4q6 0 9 4 4-6 11-5"/></g>
+    <g transform="translate(110 82)"><path d="M-6-2q4-1 6 2 3-4 6-3"/></g>
+  </g>
+  <rect width="720" height="308" filter="url(#atelier-printed)" opacity=".22" style="mix-blend-mode:soft-light"/>
+</svg>
+
+            <p>Bring the sky and the water close to the same blue. Save the gold for a few windows passing over the bridge.</p>
+          
+          <div class="pigments">
+            
+              <span style="--pigment: #4B6378">#4B6378</span>
+            
+              <span style="--pigment: #2C3E4F">#2C3E4F</span>
+            
+              <span style="--pigment: #1B2632">#1B2632</span>
+            
+              <span style="--pigment: #C7A86B">#C7A86B</span>
+            
+          </div>
+          <div class="palette-actions">
+            <a class="credit" href="https://www.tate.org.uk/art/artworks/whistler-nocturne-blue-and-gold-old-battersea-bridge-n01959" target="_blank" rel="noopener noreferrer">James McNeill Whistler, Nocturne: Blue and Gold – Old Battersea Bridge, c. 1872–75 · Tate, London<svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg></a>
+            <button class="copy-css" data-copy="css-nocturne">Copy CSS</button>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <pre id="css-nocturne" hidden>/* James McNeill Whistler, Nocturne: Blue and Gold – Old Battersea Bridge, c. 1872–75 · Tate, London
+   https://www.tate.org.uk/art/artworks/whistler-nocturne-blue-and-gold-old-battersea-bridge-n01959
+   Adapted from https://github.com/bynanci/atelier · https://creativecommons.org/licenses/by/4.0/ */
+:root {
+  --atelier-surface: #1B2632;
+  --atelier-muted: #2C3E4F;
+  --atelier-accent: #C7A86B;
+  --atelier-ink: #EAE5DA;
+  --atelier-hairline: #495057;
+  --atelier-indigo: #4B6378;
+}</pre>
+        </div>
+      
+    </div>
+  </div>
+
+            <a href="atelier/" class="more">About Atelier
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+            </a>
+          </template>
+        </div>
+      </li>
+    
+      <li class="project" data-project="website-design-skill">
+        <div class="product-row">
+          <a class="line product" id="entry-website-design-skill" href="website-design-skill/">
+            <span aria-hidden="true" class="sketch website-design-skill"></span>
+            <span class="name">Website Design Skill</span>
+            <span class="summary">browser-based UI review</span>
+            <span class="meta">Python</span>
+          </a>
+          <button class="try" hidden aria-controls="preview-website-design-skill" aria-expanded="false">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path class="begin" d="M4 2.5 13 8l-9 5.5Z"/>
+              <path class="end" d="m3 3 10 10M13 3 3 13"/>
+            </svg>
+            <span class="begin">Try</span>
+            <span class="end">Hide</span>
+            <span class="visually-hidden">Website Design Skill</span>
+          </button>
+        </div>
+        <div id="preview-website-design-skill" class="preview" hidden>
+          <template>
+            
+
+  <div class="demo audit">
+    <div class="switches" role="group" aria-label="Component state">
+      
+        <button aria-pressed="true">Success</button>
+      
+        <button aria-pressed="false">Loading</button>
+      
+        <button aria-pressed="false">Empty</button>
+      
+        <button aria-pressed="false">Error</button>
+      
+    </div>
+    <div class="readout" aria-live="polite">
+      <ul>
+        
+          <li><span class="sketch open-film" aria-hidden="true"></span>OpenFilm</li>
+        
+          <li><span class="sketch storytelling" aria-hidden="true"></span>Storytelling</li>
+        
+          <li><span class="sketch atelier" aria-hidden="true"></span>Atelier</li>
+        
+          <li><span class="sketch website-design-skill" aria-hidden="true"></span>Website Design Skill</li>
+        
+      </ul>
+      <div hidden aria-label="Loading projects" role="img">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <p hidden>No projects published yet.</p>
+      <p hidden>Projects couldn’t load. <button class="retry">Try again</button></p>
+    </div>
+  </div>
+
+            <a href="website-design-skill/" class="more">About Website Design Skill
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+            </a>
+          </template>
+        </div>
+      </li>
+    
+  </ul>
+</section>
+
+<section id="writing">
+  <h2>Writing</h2>
+  <ul>
+    
+      <li>
+        <a class="line" id="entry-essay-choices" href="essay-choices/">
+          <span class="name">Reducing choices in the AI era</span>
+          <span class="meta">Dec 2026</span>
+        </a>
+      </li>
+    
+      <li>
+        <a class="line" id="entry-essay-rendering" href="essay-rendering/">
+          <span class="name">Deterministic rendering</span>
+          <span class="meta">Nov 2026</span>
+        </a>
+      </li>
+    
+  </ul>
+</section>
+
+<section id="elsewhere">
+  <h2>Elsewhere</h2>
+  <div class="contacts">
+    <ul>
+      <li>
+        <a class="contact" target="_blank" rel="me noopener noreferrer" href="https://www.linkedin.com/in/mark36949/">
+          <span class="name">LinkedIn</span><span class="summary">Mark Wang</span><svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg>
+        </a>
+      </li>
+      <li>
+        <a class="contact" target="_blank" rel="noopener noreferrer" href="https://github.com/bynanci">
+          <span class="name">GitHub</span><span class="summary">@bynanci</span><svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg>
+        </a>
+      </li>
+      <!-- online-only -->
+      <li>
+        <a class="contact" href="./bynanci-website.zip" download title="Download website files (ZIP)">
+          <span class="name">Source</span><span class="summary">bynanci/website</span>
+          <svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3.5-3L8 10.5 11.5 7M3 11v2h10v-2"/></svg>
+        </a>
+      </li>
+      <!-- /online-only -->
+      <li class="email">
+        <a class="contact" href="mailto:mark36949@gmail.com"><span class="name">Email</span><span class="summary"><span id="address">mark36949@gmail.com</span></span></a>
+        <button class="copy" data-copy="address" aria-label="Copy email address" title="Copy email address">
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v6.5a1 1 0 0 0 1 1h.5"/>
+          </svg>
+        </button>
+        <span class="copy-status" role="status"></span>
+      </li>
+    </ul>
+    <img class="desk" src="./assets/desk.webp" width="680" height="284" alt="">
+  </div>
+</section>
+
+<dialog id="film" aria-labelledby="film-title" aria-describedby="frame-help">
+  <div class="film-heading">
+    <h2 id="film-title">Taipei, in 36 frames</h2>
+    <button class="close" data-dismiss aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M4 14 14 4"/></svg>
+    </button>
+  </div>
+  
+  <svg class="scene" viewBox="0 0 720 308" role="img"
+     aria-label="An illustrated train crossing the river beneath Taipei 101 at sunset">
+  <defs>
+    <filter id="film-haze" x="-5%" y="-25%" width="110%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency=".065 .14" numOctaves="4" result="wash"/>
+      <feDisplacementMap in="SourceGraphic" in2="wash" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".8"/>
+    </filter>
+    <filter id="film-edge-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence baseFrequency=".34" numOctaves="2" type="fractalNoise" result="edge"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="film-printed" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <linearGradient id="film-fog" x2="0" y2="1">
+      <stop stop-color="#eedfc2" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#f9f7ed" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#e7dfce" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="film-sky" x2="0" y2="1">
+      <stop stop-color="#ced1cb"/><stop offset=".6" stop-color="#f1ebdc"/><stop offset="1" stop-color="#dbba91"/>
+    </linearGradient>
+    <linearGradient id="film-night" x2="0" y2="1">
+      <stop stop-color="#1b2632"/><stop offset=".45" stop-color="#2c3e4f"/><stop offset=".79" stop-color="#67788b"/>
+    </linearGradient>
+    <linearGradient id="film-water" x2="0" y2="1">
+      <stop stop-color="#ddd2b9"/><stop offset="1" stop-color="#92938c"/>
+    </linearGradient>
+    <linearGradient id="film-twilight" x2="0" y2="1">
+      <stop stop-color="#4b6378"/><stop offset="1" stop-color="#2c3e4f"/>
+    </linearGradient>
+    <pattern id="film-stars" width="170" height="76" patternUnits="userSpaceOnUse" fill="#eae5da">
+      <circle cx="7" cy="20" r=".8"/><circle cx="98" cy="56" r=".85"/><circle cx="136" cy="7" r=".65"/>
+      <circle cx="23" cy="60" r=".45"/><circle cx="42" cy="32" r=".55"/><circle cx="162" cy="41" r=".5"/>
+    </pattern>
+    <pattern id="film-windows" width="38" height="36" patternUnits="userSpaceOnUse" fill="#c7a86b">
+      <path d="M4 6h4v2H4zm8 0h3v2h-3zm9 8h9v2h-9zM8 30h6v2H8zm19-6h4v2h-4z"/>
+    </pattern>
+    <path id="film-blocks" d="M0 220v-36h30v-8h20v-14h23v20h21v4h28v-12h14v-18h10v-5h13v25h26v10h13v-24h14v-5h3v5h6v5h14v14h40v8h29v-9h16v-18h11v-30h7v-4h9v4h6v43h7v-18h13v18h9v-15h25v13h27v-34h19v14h18v34h27v-10h16v-10h15v-29h22v31h9v3h15v-30h19v-6h9v6h8v42h25v-29h21v10h13v-20h10v31h14v-9h21v-11h15v64Z"/>
+    <g id="film-tower">
+      <path d="M-14 185l5-58h18l5 58zM-12 125l3 7H9l3-7z"/>
+      
+        <path d="M-10 118h20l-2 10H-8z"/>
+        <path d="M-9 119H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 109h20l-2 10H-8z"/>
+        <path d="M-9 110H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 100h20l-2 10H-8z"/>
+        <path d="M-9 101H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 91h20l-2 10H-8z"/>
+        <path d="M-9 92H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 82h20l-2 10H-8z"/>
+        <path d="M-9 83H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 73h20l-2 10H-8z"/>
+        <path d="M-9 74H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 64h20l-2 10H-8z"/>
+        <path d="M-9 65H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 55h20l-2 10H-8z"/>
+        <path d="M-9 56H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+      <path d="M-7 55V41h4V32h2V16h2v16h2v9h4v14z"/>
+      <path d="M-7 44h14M-7 49h14" stroke="#c7a86b" stroke-width="1.2"/>
+      <circle cx="0" cy="16" r="1.5" fill="#c7a86b"/>
+    </g>
+    <g id="film-car">
+      <rect width="100" height="23" fill="#d5cdbb" rx="3"/>
+      <path fill="#8c5743" d="M0 14h100v7H0z"/>
+      <rect width="100" height="23" rx="3" fill="#2c3e4f" style="opacity:calc(var(--night) * .92)"/>
+      <path fill="#2c3e4f" d="M4 4h9v8H4zm15 0h5v8h-5zm7 0h5v8h-5zm11 0h12v8H37zm14 0h12v8H51zm18 0h5v8h-5zm7 0h5v8h-5zm11 0h9v8h-9z"/>
+      <path fill="#eed49a" style="opacity:var(--night)" d="M5 5h7v6H5zm15 0h3v5h-3zm18 0h10v6H38zm14 0h10v6H52zm18 0h3v6h-3zm18 0h7v6h-7z"/>
+      <path stroke="#c7a86b" opacity=".6" d="M3 1h94"/>
+      <path fill="#1b2632" d="M6-2h22v2H6zm35-1h42v3H41zm-32 25h14v3H9zm64 0h15v3H73z"/>
+    </g>
+    <pattern id="film-bridge" width="144" height="88" y="226" patternUnits="userSpaceOnUse">
+      <path fill="#19202a" d="M0 0h144v4h-40q-23 2-23 15l3 66H59l4-66Q62 6 42 4H0z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#film-sky)" d="M0 0h720v308H0z"/>
+  <g class="night">
+    <path fill="url(#film-night)" d="M0 0h720v308H0z"/>
+    <path fill="url(#film-stars)" d="M0 0h720v125H0z"/>
+  </g>
+  <circle class="sun" fill="#cc6249" fill-opacity=".91" cx="232" cy="87" r="27"/>
+  <g filter="url(#film-haze)">
+  <g class="clouds" fill="#f7f1de" opacity=".62">
+    <path d="M-70 67h230l-35-3-36-2-13-5-31 1-44-6-71 8zM187 92h132l-34-4-19 1-21-3-15 2-21-2zM560 70h230V48l-65 3-30 6-66 3-22 6zM330 42h105l-23-4-19 1-20-3-12 4z"/>
+    <path d="M-80 72h123v1H-80zm302 24h49v1h-49zm380-22h61v1h-61zM380 46h22v1h-22z"/>
+  </g>
+  <path class="mountains" opacity=".34" d="M0 93l23 2 16-9 30 14 14-4 35 17 15-6 21 6 16 13 20 2 27 18 20-3 25 8 32-19 11 3 19-10 57 20 29-13 9 3 22-12 26 2 46-19 30 4 34-14 16 3 28-8 31-1 24-15 19 3 25-17v162H0z"/>
+  <path class="ridges" opacity=".43" d="M0 117l19-4 41 16 15-1 44 11 23 10 18-2 46 16 59 6 43-8 30-12 17 3 36-9 21-11 22 4 23-5 48 8 28-10 18 3 24-12 51 4 50-21 13 3 41-17v120H0z"/>
+  <path fill="url(#film-fog)" class="mist" d="M0 95h720v100H0z"/>
+  </g>
+  <g class="city" filter="url(#film-edge-ink)">
+    <use href="#film-blocks" opacity=".55" transform="translate(700,35) scale(-1 .9)"/>
+    <use href="#film-tower" x="497"/>
+    <use href="#film-blocks"/>
+    <use href="#film-blocks" fill="url(#film-windows)" class="lights"/>
+  </g>
+  <path fill="url(#film-water)" d="M0 208h720v100H0z"/>
+  <path class="night" fill="url(#film-twilight)" d="M0 208h720v100H0z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#dfcc9d" opacity=".66" stroke-width="2" d="M87 242h10m34 7h27m29-7h21m-32 26h72m53 3h44m18-24h30m98 42h24m78-23h47m-7-13h59m-306 45h33"/>
+    <path stroke="#4b6378" opacity=".6" stroke-width="2" d="M0 268h125m30 15h61m121 10h45m62-38h81m65 22h145m-232 22h100M38 251h24m220-2h24"/>
+    <path class="glint" stroke="#f3dfae" stroke-width="2.8" d="M228 244h40m-12 6h23m-53 4h32m-15 7h22m-46 6h11m1 9h45m-18 6h34m-66 8h27m27 4h18m-60 7h41"/>
+  </g>
+  <g class="train-reflection" transform="translate(18 0)">
+    
+      <path transform="translate(0 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+      <path transform="translate(102 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+      <path transform="translate(204 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+  </g>
+  <g class="train" transform="translate(18 190)">
+    <use href="#film-car"/><use href="#film-car" x="102"/><use href="#film-car" x="204"/>
+  </g>
+  <g filter="url(#film-edge-ink)">
+    <path fill="#19202a" d="M0 214h720v13H0z"/>
+    <path stroke="#687070" d="M0 219h720"/>
+    <rect width="720" height="84" y="226" fill="url(#film-bridge)"/>
+  </g>
+  <g stroke="#19202a" fill="none">
+    
+      <path d="M43 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M-122 163q82 18 165 0"/>
+    
+      <path d="M208 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M43 163q82 18 165 0"/>
+    
+      <path d="M373 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M208 163q82 18 165 0"/>
+    
+      <path d="M538 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M373 163q82 18 165 0"/>
+    
+      <path d="M703 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M538 163q82 18 165 0"/>
+    
+    <path d="M0 180h720"/>
+  </g>
+  <g fill="#111b24" filter="url(#film-edge-ink)">
+  <path d="M0 246l10 3 5 6 14-2 17 15 29 4 20 10 34 6 55 20H0zM720 254l-30 2-11 8-17-1-30 13-26 1-25 9-17-2-57 24h213Z"/>
+  <path d="M18 261q-2-13-12-24 12 9 15 22 1-11 6-17l-2 19 24-15q-19 15-21 19zm11 3q10-11 23-12-14 5-21 17zm29 9q-1-12-7-17 8 3 10 15 1-11 10-18l-7 16 22-8-20 13zm595 0q11-19 24-22-14 10-18 23zm21-4q9-18 22-24-9 8-10 24z"/>
+  <path d="M574 286q-6-9-1-21l2-9-4-5-4-2 3-3-1-9 7 5 7-1 6-6-1 11-1 5c0 4 10 8 12 17q3 9-2 16l-12 3z"/>
+  <path fill="none" stroke="#111b24" stroke-width="4" stroke-linecap="round" d="M585 282c-12 2-16 7-28 7-15 0-17-15-6-15"/>
+  <path fill="none" stroke="#111b24" stroke-width=".85" d="m571 250-12-3m12 4-11 1m11 0-9 3"/>
+  </g>
+  <g class="birds" stroke="#3c3a35" fill="none" stroke-width="1.6" stroke-linecap="round">
+    <g transform="translate(130 91)"><path d="M-7-4q5-1 7 4 3-5 8-4"/></g>
+    <g transform="translate(152 77)"><path d="M-9-4q6 0 9 4 4-6 11-5"/></g>
+    <g transform="translate(110 82)"><path d="M-6-2q4-1 6 2 3-4 6-3"/></g>
+  </g>
+  <rect width="720" height="308" filter="url(#film-printed)" opacity=".22" style="mix-blend-mode:soft-light"/>
+</svg>
+
+  <div class="playback">
+    <button class="play" aria-label="Play">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path class="triangle" d="M3 2L14 8 3 14Z"/><path class="bars" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>
+      </svg>
+    </button>
+    <input type="range" min="1" max="36" value="1" aria-label="Film frame" autofocus>
+    <output aria-live="off">01A / 36</output>
+  </div>
+  <div class="film-tools">
+    <span id="frame-help" aria-live="polite">Drag the scene to choose a frame</span>
+    <button class="save-card">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 2v8m-3.5-3L8 10.5 11.5 7M3 11v2h10v-2"/>
+      </svg>
+      Save postcard
+    </button>
+  </div>
+</dialog>
+
+<dialog id="ink" aria-labelledby="ink-heading">
+  <div class="ink-heading">
+    <h2 id="ink-heading">Ink on Xuan paper</h2>
+    <button data-dismiss aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M4 14 14 4"/></svg>
+    </button>
+  </div>
+  <div class="sheet">
+    <div class="layers">
+      <canvas width="1200" height="960" tabindex="0" aria-label="Drawing paper"
+              aria-describedby="ink-guidance ink-keys"></canvas>
+    </div>
+    <span id="ink-guidance">Tap to let the ink spread, or drag to paint.</span>
+    <span class="nib" hidden></span>
+  </div>
+  <div class="ink-tools">
+    <div class="inks" role="group" aria-label="Ink color">
+      
+        <button data-pigment="ink" aria-pressed="true"
+                title="Ink" aria-label="Ink">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6 9 2l6-.3 2 1.5 2-.1 1.4 3 2 1-.6 2.4 1 3-1.7 2.7.4 1.7-4.1 3.8-3.2-.2-2.4 1.9L7 21l-1-2-2-.1-1.3-3.2.6-1.1L1 10l2.1-1.7Z"/>
+          </svg>
+        </button>
+      
+        <button data-pigment="wash" aria-pressed="false"
+                title="Wash" aria-label="Wash">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6 9 2l6-.3 2 1.5 2-.1 1.4 3 2 1-.6 2.4 1 3-1.7 2.7.4 1.7-4.1 3.8-3.2-.2-2.4 1.9L7 21l-1-2-2-.1-1.3-3.2.6-1.1L1 10l2.1-1.7Z"/>
+          </svg>
+        </button>
+      
+        <button data-pigment="red" aria-pressed="false"
+                title="Vermilion" aria-label="Vermilion">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6 9 2l6-.3 2 1.5 2-.1 1.4 3 2 1-.6 2.4 1 3-1.7 2.7.4 1.7-4.1 3.8-3.2-.2-2.4 1.9L7 21l-1-2-2-.1-1.3-3.2.6-1.1L1 10l2.1-1.7Z"/>
+          </svg>
+        </button>
+      
+    </div>
+    <button class="undo" disabled>Undo</button>
+    <button class="clear-ink" disabled>Clear</button>
+    <button class="save-ink" disabled>
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 2v8m-3.5-3L8 10.5 11.5 7M3 11v2h10v-2"/>
+      </svg>
+      Save
+    </button>
+  </div>
+  <span id="ink-keys">Arrow keys move the brush. Press Space to add ink.</span>
+  <span class="ink-status" role="status"></span>
+</dialog>
+
+
+    
+  </main>
+</body>
+</html>

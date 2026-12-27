@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Design Skill — Nan Chun</title>
+  <meta name="description" content="A list of four projects looks fine in a mockup. What happens when the request is slow, there are no results, or the server stops responding? Website Design Skill renders each state in a browser and brings the screenshots back into the design process.">
+  <meta name="author" content="Nan Chun">
+  <meta name="theme-color" content="#f8f6ef">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-Hant" href="../zh/website-design-skill/">
+  <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+  <script>
+    // Apply the visitor's choice before the paper is painted.
+    try {
+      if (localStorage.getItem('bynanci-night') === 'true') document.documentElement.dataset.night = '';
+    } catch { /* Storage is optional, including in the offline edition. */ }
+  </script>
+  <link rel="preload" href="../assets/paper.webp" as="image">
+  <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="../assets/site.css">
+  
+  <script defer src="../assets/site.js"></script>
+  <script defer src="../assets/ink.js"></script>
+</head>
+<body>
+  <main class="reading">
+    <header class="masthead">
+      
+        <a class="home" href="../">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>Nan Chun
+        </a>
+      
+      <div class="utilities">
+        
+          <span class="date">Python · Playwright · Vision</span>
+        
+        <a class="language" href="../zh/website-design-skill/" lang="zh-Hant"
+           aria-label="繁中，切換至繁體中文">繁中</a>
+        <button class="night-switch" hidden aria-pressed="false" aria-label="Night mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="moon-icon">
+              <path d="M19.8 14.5A8.5 8.5 0 0 1 9.6 4.1a8.4 8.4 0 1 0 10.2 10.4Z"/>
+              <path d="M17 4v5m-2.5-2.5h5"/>
+            </g>
+            <g class="sun-icon">
+              <circle cx="12" cy="12" r="4.6"/>
+              <path d="M12 2v2.3M12 20v2.1M2 12h2.2M20 12h2M5 5l1.6 1.6M17.6 17.6l1.5 1.5M5 19l1.5-1.5M17.6 6.3 19 5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    
+      <article data-project="website-design-skill">
+        <h1><span aria-hidden="true" class="sketch website-design-skill"></span>Website Design Skill</h1>
+        
+        <p>A list of four projects looks fine in a mockup. What happens when the request is slow, there are no results, or the server stops responding? Website Design Skill renders each state in a browser and brings the screenshots back into the design process.</p>
+        
+          
+
+  <div class="demo audit">
+    <div class="switches" role="group" aria-label="Component state">
+      
+        <button aria-pressed="true">Success</button>
+      
+        <button aria-pressed="false">Loading</button>
+      
+        <button aria-pressed="false">Empty</button>
+      
+        <button aria-pressed="false">Error</button>
+      
+    </div>
+    <div class="readout" aria-live="polite">
+      <ul>
+        
+          <li><span class="sketch open-film" aria-hidden="true"></span>OpenFilm</li>
+        
+          <li><span class="sketch storytelling" aria-hidden="true"></span>Storytelling</li>
+        
+          <li><span class="sketch atelier" aria-hidden="true"></span>Atelier</li>
+        
+          <li><span class="sketch website-design-skill" aria-hidden="true"></span>Website Design Skill</li>
+        
+      </ul>
+      <div hidden aria-label="Loading projects" role="img">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <p hidden>No projects published yet.</p>
+      <p hidden>Projects couldn’t load. <button class="retry">Try again</button></p>
+    </div>
+  </div>
+
+        
+        <h2>Reviewing the whole component</h2>
+        <p>Playwright captures the component at different widths. A visual review compares alignment, wrapping and feedback, then the next pass renders the same states again. That last step catches the small regressions a single screenshot misses.</p>
+        
+          <a class="repository" href="https://github.com/bynanci/website-design-skill" target="_blank" rel="noopener noreferrer">
+            View on GitHub<svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg>
+          </a>
+        
+      </article>
+      
+      <nav class="reading-links" aria-label="Software">
+        <a href="../#entry-website-design-skill">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+          Software
+        </a>
+        
+          <a class="next" href="../open-film/">
+            <span>OpenFilm</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+          </a>
+        
+      </nav>
+      <button class="to-top" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5"/>
+          <circle class="progress" cx="8" cy="8" r="6.5" pathLength="1"/>
+        </svg>
+        Top ↑
+      </button>
+    
+  </main>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier — Nan Chun</title>
+  <meta name="description" content="When I ask for a quiet image, I want to say where the light falls, how much of the paper stays blank and where the eye comes to rest. Atelier helps put those decisions into words.">
+  <meta name="author" content="Nan Chun">
+  <meta name="theme-color" content="#f8f6ef">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-Hant" href="../zh/atelier/">
+  <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+  <script>
+    // Apply the visitor's choice before the paper is painted.
+    try {
+      if (localStorage.getItem('bynanci-night') === 'true') document.documentElement.dataset.night = '';
+    } catch { /* Storage is optional, including in the offline edition. */ }
+  </script>
+  <link rel="preload" href="../assets/paper.webp" as="image">
+  <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="../assets/site.css">
+  
+  <script defer src="../assets/site.js"></script>
+  <script defer src="../assets/ink.js"></script>
+</head>
+<body>
+  <main class="reading">
+    <header class="masthead">
+      
+        <a class="home" href="../">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>Nan Chun
+        </a>
+      
+      <div class="utilities">
+        
+          <span class="date">MIT · CC BY 4.0</span>
+        
+        <a class="language" href="../zh/atelier/" lang="zh-Hant"
+           aria-label="繁中，切換至繁體中文">繁中</a>
+        <button class="night-switch" hidden aria-pressed="false" aria-label="Night mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="moon-icon">
+              <path d="M19.8 14.5A8.5 8.5 0 0 1 9.6 4.1a8.4 8.4 0 1 0 10.2 10.4Z"/>
+              <path d="M17 4v5m-2.5-2.5h5"/>
+            </g>
+            <g class="sun-icon">
+              <circle cx="12" cy="12" r="4.6"/>
+              <path d="M12 2v2.3M12 20v2.1M2 12h2.2M20 12h2M5 5l1.6 1.6M17.6 17.6l1.5 1.5M5 19l1.5-1.5M17.6 6.3 19 5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    
+      <article data-project="atelier">
+        <h1><span aria-hidden="true" class="sketch atelier"></span>Atelier</h1>
+        
+        <p>When I ask for a quiet image, I want to say where the light falls, how much of the paper stays blank and where the eye comes to rest. Atelier helps put those decisions into words.</p>
+        
+          
+
+  <div class="demo comparison">
+    <div class="switches" role="group" aria-label="Color studies">
+      <button aria-pressed="true">Paper &amp; ink</button>
+      <button aria-pressed="false">Night river</button>
+    </div>
+    <div class="readout" aria-live="polite">
+      
+        <div class="river" >
+          
+            <span class="study-paper"><img class="landscape" width="2172" height="724" src="../assets/river.webp"
+                 alt="Unpainted water between two ink-wash banks"></span>
+            <p>Leave the river unpainted. The gap between the train and the near bank lets the paper become water.</p>
+          
+          <div class="pigments">
+            
+              <span style="--pigment: #E7DFCE">#E7DFCE</span>
+            
+              <span style="--pigment: #CBC2AF">#CBC2AF</span>
+            
+              <span style="--pigment: #6E6A60">#6E6A60</span>
+            
+              <span style="--pigment: #3C3A35">#3C3A35</span>
+            
+          </div>
+          <div class="palette-actions">
+            <a class="credit" href="https://digitalarchive.npm.gov.tw/Collection/Detail/610?dep=P" target="_blank" rel="noopener noreferrer">Ni Zan, Rongxi Studio, 1372 · National Palace Museum, Taipei<svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg></a>
+            <button class="copy-css" data-copy="css-river">Copy CSS</button>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <pre id="css-river" hidden>/* Ni Zan, Rongxi Studio, 1372 · National Palace Museum, Taipei
+   https://digitalarchive.npm.gov.tw/Collection/Detail/610?dep=P
+   Adapted from https://github.com/bynanci/atelier · https://creativecommons.org/licenses/by/4.0/ */
+:root {
+  --atelier-surface: #E7DFCE;
+  --atelier-muted: #CBC2AF;
+  --atelier-accent: #6E6A60;
+  --atelier-ink: #3C3A35;
+  --atelier-hairline: #C5BEAF;
+}</pre>
+        </div>
+      
+        <div class="nocturne" hidden>
+          
+            <svg class="scene" viewBox="0 0 720 308" role="img"
+     aria-label="An illustrated train crossing the river beneath Taipei 101 at sunset">
+  <defs>
+    <filter id="atelier-haze" x="-5%" y="-25%" width="110%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency=".065 .14" numOctaves="4" result="wash"/>
+      <feDisplacementMap in="SourceGraphic" in2="wash" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".8"/>
+    </filter>
+    <filter id="atelier-edge-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence baseFrequency=".34" numOctaves="2" type="fractalNoise" result="edge"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="atelier-printed" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <linearGradient id="atelier-fog" x2="0" y2="1">
+      <stop stop-color="#eedfc2" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#f9f7ed" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#e7dfce" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="atelier-sky" x2="0" y2="1">
+      <stop stop-color="#ced1cb"/><stop offset=".6" stop-color="#f1ebdc"/><stop offset="1" stop-color="#dbba91"/>
+    </linearGradient>
+    <linearGradient id="atelier-night" x2="0" y2="1">
+      <stop stop-color="#1b2632"/><stop offset=".45" stop-color="#2c3e4f"/><stop offset=".79" stop-color="#67788b"/>
+    </linearGradient>
+    <linearGradient id="atelier-water" x2="0" y2="1">
+      <stop stop-color="#ddd2b9"/><stop offset="1" stop-color="#92938c"/>
+    </linearGradient>
+    <linearGradient id="atelier-twilight" x2="0" y2="1">
+      <stop stop-color="#4b6378"/><stop offset="1" stop-color="#2c3e4f"/>
+    </linearGradient>
+    <pattern id="atelier-stars" width="170" height="76" patternUnits="userSpaceOnUse" fill="#eae5da">
+      <circle cx="7" cy="20" r=".8"/><circle cx="98" cy="56" r=".85"/><circle cx="136" cy="7" r=".65"/>
+      <circle cx="23" cy="60" r=".45"/><circle cx="42" cy="32" r=".55"/><circle cx="162" cy="41" r=".5"/>
+    </pattern>
+    <pattern id="atelier-windows" width="38" height="36" patternUnits="userSpaceOnUse" fill="#c7a86b">
+      <path d="M4 6h4v2H4zm8 0h3v2h-3zm9 8h9v2h-9zM8 30h6v2H8zm19-6h4v2h-4z"/>
+    </pattern>
+    <path id="atelier-blocks" d="M0 220v-36h30v-8h20v-14h23v20h21v4h28v-12h14v-18h10v-5h13v25h26v10h13v-24h14v-5h3v5h6v5h14v14h40v8h29v-9h16v-18h11v-30h7v-4h9v4h6v43h7v-18h13v18h9v-15h25v13h27v-34h19v14h18v34h27v-10h16v-10h15v-29h22v31h9v3h15v-30h19v-6h9v6h8v42h25v-29h21v10h13v-20h10v31h14v-9h21v-11h15v64Z"/>
+    <g id="atelier-tower">
+      <path d="M-14 185l5-58h18l5 58zM-12 125l3 7H9l3-7z"/>
+      
+        <path d="M-10 118h20l-2 10H-8z"/>
+        <path d="M-9 119H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 109h20l-2 10H-8z"/>
+        <path d="M-9 110H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 100h20l-2 10H-8z"/>
+        <path d="M-9 101H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 91h20l-2 10H-8z"/>
+        <path d="M-9 92H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 82h20l-2 10H-8z"/>
+        <path d="M-9 83H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 73h20l-2 10H-8z"/>
+        <path d="M-9 74H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 64h20l-2 10H-8z"/>
+        <path d="M-9 65H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+        <path d="M-10 55h20l-2 10H-8z"/>
+        <path d="M-9 56H9" stroke="#c7a86b" stroke-opacity=".46"/>
+      
+      <path d="M-7 55V41h4V32h2V16h2v16h2v9h4v14z"/>
+      <path d="M-7 44h14M-7 49h14" stroke="#c7a86b" stroke-width="1.2"/>
+      <circle cx="0" cy="16" r="1.5" fill="#c7a86b"/>
+    </g>
+    <g id="atelier-car">
+      <rect width="100" height="23" fill="#d5cdbb" rx="3"/>
+      <path fill="#8c5743" d="M0 14h100v7H0z"/>
+      <rect width="100" height="23" rx="3" fill="#2c3e4f" style="opacity:calc(var(--night) * .92)"/>
+      <path fill="#2c3e4f" d="M4 4h9v8H4zm15 0h5v8h-5zm7 0h5v8h-5zm11 0h12v8H37zm14 0h12v8H51zm18 0h5v8h-5zm7 0h5v8h-5zm11 0h9v8h-9z"/>
+      <path fill="#eed49a" style="opacity:var(--night)" d="M5 5h7v6H5zm15 0h3v5h-3zm18 0h10v6H38zm14 0h10v6H52zm18 0h3v6h-3zm18 0h7v6h-7z"/>
+      <path stroke="#c7a86b" opacity=".6" d="M3 1h94"/>
+      <path fill="#1b2632" d="M6-2h22v2H6zm35-1h42v3H41zm-32 25h14v3H9zm64 0h15v3H73z"/>
+    </g>
+    <pattern id="atelier-bridge" width="144" height="88" y="226" patternUnits="userSpaceOnUse">
+      <path fill="#19202a" d="M0 0h144v4h-40q-23 2-23 15l3 66H59l4-66Q62 6 42 4H0z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#atelier-sky)" d="M0 0h720v308H0z"/>
+  <g class="night">
+    <path fill="url(#atelier-night)" d="M0 0h720v308H0z"/>
+    <path fill="url(#atelier-stars)" d="M0 0h720v125H0z"/>
+  </g>
+  <circle class="sun" fill="#cc6249" fill-opacity=".91" cx="232" cy="87" r="27"/>
+  <g filter="url(#atelier-haze)">
+  <g class="clouds" fill="#f7f1de" opacity=".62">
+    <path d="M-70 67h230l-35-3-36-2-13-5-31 1-44-6-71 8zM187 92h132l-34-4-19 1-21-3-15 2-21-2zM560 70h230V48l-65 3-30 6-66 3-22 6zM330 42h105l-23-4-19 1-20-3-12 4z"/>
+    <path d="M-80 72h123v1H-80zm302 24h49v1h-49zm380-22h61v1h-61zM380 46h22v1h-22z"/>
+  </g>
+  <path class="mountains" opacity=".34" d="M0 93l23 2 16-9 30 14 14-4 35 17 15-6 21 6 16 13 20 2 27 18 20-3 25 8 32-19 11 3 19-10 57 20 29-13 9 3 22-12 26 2 46-19 30 4 34-14 16 3 28-8 31-1 24-15 19 3 25-17v162H0z"/>
+  <path class="ridges" opacity=".43" d="M0 117l19-4 41 16 15-1 44 11 23 10 18-2 46 16 59 6 43-8 30-12 17 3 36-9 21-11 22 4 23-5 48 8 28-10 18 3 24-12 51 4 50-21 13 3 41-17v120H0z"/>
+  <path fill="url(#atelier-fog)" class="mist" d="M0 95h720v100H0z"/>
+  </g>
+  <g class="city" filter="url(#atelier-edge-ink)">
+    <use href="#atelier-blocks" opacity=".55" transform="translate(700,35) scale(-1 .9)"/>
+    <use href="#atelier-tower" x="497"/>
+    <use href="#atelier-blocks"/>
+    <use href="#atelier-blocks" fill="url(#atelier-windows)" class="lights"/>
+  </g>
+  <path fill="url(#atelier-water)" d="M0 208h720v100H0z"/>
+  <path class="night" fill="url(#atelier-twilight)" d="M0 208h720v100H0z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#dfcc9d" opacity=".66" stroke-width="2" d="M87 242h10m34 7h27m29-7h21m-32 26h72m53 3h44m18-24h30m98 42h24m78-23h47m-7-13h59m-306 45h33"/>
+    <path stroke="#4b6378" opacity=".6" stroke-width="2" d="M0 268h125m30 15h61m121 10h45m62-38h81m65 22h145m-232 22h100M38 251h24m220-2h24"/>
+    <path class="glint" stroke="#f3dfae" stroke-width="2.8" d="M228 244h40m-12 6h23m-53 4h32m-15 7h22m-46 6h11m1 9h45m-18 6h34m-66 8h27m27 4h18m-60 7h41"/>
+  </g>
+  <g class="train-reflection" transform="translate(18 0)">
+    
+      <path transform="translate(0 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+      <path transform="translate(102 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+      <path transform="translate(204 0)" stroke="#c7a86b" stroke-linecap="round" opacity=".64"
+            d="M6 244h14m15-2h20m9 5h9m10-3h14m-61 8h20m-30 4h7m44 5h14m-32 8h4m-51-2h6"/>
+    
+  </g>
+  <g class="train" transform="translate(18 190)">
+    <use href="#atelier-car"/><use href="#atelier-car" x="102"/><use href="#atelier-car" x="204"/>
+  </g>
+  <g filter="url(#atelier-edge-ink)">
+    <path fill="#19202a" d="M0 214h720v13H0z"/>
+    <path stroke="#687070" d="M0 219h720"/>
+    <rect width="720" height="84" y="226" fill="url(#atelier-bridge)"/>
+  </g>
+  <g stroke="#19202a" fill="none">
+    
+      <path d="M43 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M-122 163q82 18 165 0"/>
+    
+      <path d="M208 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M43 163q82 18 165 0"/>
+    
+      <path d="M373 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M208 163q82 18 165 0"/>
+    
+      <path d="M538 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M373 163q82 18 165 0"/>
+    
+      <path d="M703 214v-57m-4 6h21l-17 10" stroke-width="2.5"/>
+      <path d="M538 163q82 18 165 0"/>
+    
+    <path d="M0 180h720"/>
+  </g>
+  <g fill="#111b24" filter="url(#atelier-edge-ink)">
+  <path d="M0 246l10 3 5 6 14-2 17 15 29 4 20 10 34 6 55 20H0zM720 254l-30 2-11 8-17-1-30 13-26 1-25 9-17-2-57 24h213Z"/>
+  <path d="M18 261q-2-13-12-24 12 9 15 22 1-11 6-17l-2 19 24-15q-19 15-21 19zm11 3q10-11 23-12-14 5-21 17zm29 9q-1-12-7-17 8 3 10 15 1-11 10-18l-7 16 22-8-20 13zm595 0q11-19 24-22-14 10-18 23zm21-4q9-18 22-24-9 8-10 24z"/>
+  <path d="M574 286q-6-9-1-21l2-9-4-5-4-2 3-3-1-9 7 5 7-1 6-6-1 11-1 5c0 4 10 8 12 17q3 9-2 16l-12 3z"/>
+  <path fill="none" stroke="#111b24" stroke-width="4" stroke-linecap="round" d="M585 282c-12 2-16 7-28 7-15 0-17-15-6-15"/>
+  <path fill="none" stroke="#111b24" stroke-width=".85" d="m571 250-12-3m12 4-11 1m11 0-9 3"/>
+  </g>
+  <g class="birds" stroke="#3c3a35" fill="none" stroke-width="1.6" stroke-linecap="round">
+    <g transform="translate(130 91)"><path d="M-7-4q5-1 7 4 3-5 8-4"/></g>
+    <g transform="translate(152 77)"><path d="M-9-4q6 0 9 4 4-6 11-5"/></g>
+    <g transform="translate(110 82)"><path d="M-6-2q4-1 6 2 3-4 6-3"/></g>
+  </g>
+  <rect width="720" height="308" filter="url(#atelier-printed)" opacity=".22" style="mix-blend-mode:soft-light"/>
+</svg>
+
+            <p>Bring the sky and the water close to the same blue. Save the gold for a few windows passing over the bridge.</p>
+          
+          <div class="pigments">
+            
+              <span style="--pigment: #4B6378">#4B6378</span>
+            
+              <span style="--pigment: #2C3E4F">#2C3E4F</span>
+            
+              <span style="--pigment: #1B2632">#1B2632</span>
+            
+              <span style="--pigment: #C7A86B">#C7A86B</span>
+            
+          </div>
+          <div class="palette-actions">
+            <a class="credit" href="https://www.tate.org.uk/art/artworks/whistler-nocturne-blue-and-gold-old-battersea-bridge-n01959" target="_blank" rel="noopener noreferrer">James McNeill Whistler, Nocturne: Blue and Gold – Old Battersea Bridge, c. 1872–75 · Tate, London<svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg></a>
+            <button class="copy-css" data-copy="css-nocturne">Copy CSS</button>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <pre id="css-nocturne" hidden>/* James McNeill Whistler, Nocturne: Blue and Gold – Old Battersea Bridge, c. 1872–75 · Tate, London
+   https://www.tate.org.uk/art/artworks/whistler-nocturne-blue-and-gold-old-battersea-bridge-n01959
+   Adapted from https://github.com/bynanci/atelier · https://creativecommons.org/licenses/by/4.0/ */
+:root {
+  --atelier-surface: #1B2632;
+  --atelier-muted: #2C3E4F;
+  --atelier-accent: #C7A86B;
+  --atelier-ink: #EAE5DA;
+  --atelier-hairline: #495057;
+  --atelier-indigo: #4B6378;
+}</pre>
+        </div>
+      
+    </div>
+  </div>
+
+        
+        <h2>Two paintings, one website</h2>
+        <p>Atelier draws on 36 artists from East and West. Two river paintings informed this site. The space between Ni Zan’s riverbanks carries into the homepage. The last light on the train comes from Whistler’s night sky.</p>
+        
+          <a class="repository" href="https://github.com/bynanci/atelier" target="_blank" rel="noopener noreferrer">
+            View on GitHub<svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg>
+          </a>
+        
+      </article>
+      
+      <nav class="reading-links" aria-label="Software">
+        <a href="../#entry-atelier">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+          Software
+        </a>
+        
+          <a class="next" href="../website-design-skill/">
+            <span>Website Design Skill</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+          </a>
+        
+      </nav>
+      <button class="to-top" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5"/>
+          <circle class="progress" cx="8" cy="8" r="6.5" pathLength="1"/>
+        </svg>
+        Top ↑
+      </button>
+    
+  </main>
+</body>
+</html>

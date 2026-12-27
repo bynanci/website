@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Design Skill — Nan Chun</title>
+  <meta name="description" content="放四個專案的清單，在設計稿上看起來很順眼。如果載入緩慢、沒有結果，或伺服器停止回應呢？Website Design Skill 會在瀏覽器裡逐一呈現這些狀態，讓截圖成為下一輪設計的依據。">
+  <meta name="author" content="Nan Chun">
+  <meta name="theme-color" content="#f8f6ef">
+  <link rel="alternate" hreflang="zh-Hant" href="./">
+  <link rel="alternate" hreflang="en" href="../../website-design-skill/">
+  <link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+  <script>
+    // Apply the visitor's choice before the paper is painted.
+    try {
+      if (localStorage.getItem('bynanci-night') === 'true') document.documentElement.dataset.night = '';
+    } catch { /* Storage is optional, including in the offline edition. */ }
+  </script>
+  <link rel="preload" href="../../assets/paper.webp" as="image">
+  <link rel="preload" href="../../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  
+  <script defer src="../../assets/site.js"></script>
+  <script defer src="../../assets/ink.js"></script>
+</head>
+<body>
+  <main class="reading">
+    <header class="masthead">
+      
+        <a class="home" href="../">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>Nan Chun
+        </a>
+      
+      <div class="utilities">
+        
+          <span class="date">Python · Playwright · Vision</span>
+        
+        <a class="language" href="../../website-design-skill/" lang="en"
+           aria-label="EN, switch to English">EN</a>
+        <button class="night-switch" hidden aria-pressed="false" aria-label="夜間模式">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="moon-icon">
+              <path d="M19.8 14.5A8.5 8.5 0 0 1 9.6 4.1a8.4 8.4 0 1 0 10.2 10.4Z"/>
+              <path d="M17 4v5m-2.5-2.5h5"/>
+            </g>
+            <g class="sun-icon">
+              <circle cx="12" cy="12" r="4.6"/>
+              <path d="M12 2v2.3M12 20v2.1M2 12h2.2M20 12h2M5 5l1.6 1.6M17.6 17.6l1.5 1.5M5 19l1.5-1.5M17.6 6.3 19 5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    
+      <article data-project="website-design-skill">
+        <h1><span aria-hidden="true" class="sketch website-design-skill"></span>Website Design Skill</h1>
+        
+        <p>放四個專案的清單，在設計稿上看起來很順眼。如果載入緩慢、沒有結果，或伺服器停止回應呢？Website Design Skill 會在瀏覽器裡逐一呈現這些狀態，讓截圖成為下一輪設計的依據。</p>
+        
+          
+
+  <div class="demo audit">
+    <div class="switches" role="group" aria-label="元件狀態">
+      
+        <button aria-pressed="true">成功</button>
+      
+        <button aria-pressed="false">載入中</button>
+      
+        <button aria-pressed="false">空白</button>
+      
+        <button aria-pressed="false">錯誤</button>
+      
+    </div>
+    <div class="readout" aria-live="polite">
+      <ul>
+        
+          <li><span class="sketch open-film" aria-hidden="true"></span>OpenFilm</li>
+        
+          <li><span class="sketch storytelling" aria-hidden="true"></span>Storytelling</li>
+        
+          <li><span class="sketch atelier" aria-hidden="true"></span>Atelier</li>
+        
+          <li><span class="sketch website-design-skill" aria-hidden="true"></span>Website Design Skill</li>
+        
+      </ul>
+      <div hidden aria-label="正在載入作品" role="img">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <p hidden>目前還沒有公開作品。</p>
+      <p hidden>無法載入作品。 <button class="retry">再試一次</button></p>
+    </div>
+  </div>
+
+        
+        <h2>檢視元件的每一種狀態</h2>
+        <p>Playwright 在不同寬度下擷取元件畫面，接著比對對齊方式、換行和操作回饋。修改後再用同樣的情境重拍一次，才能找出只看單張截圖容易漏掉的退步。</p>
+        
+          <a class="repository" href="https://github.com/bynanci/website-design-skill" target="_blank" rel="noopener noreferrer">
+            在 GitHub 查看原始碼<svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg>
+          </a>
+        
+      </article>
+      
+      <nav class="reading-links" aria-label="作品">
+        <a href="../#entry-website-design-skill">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+          作品
+        </a>
+        
+          <a class="next" href="../open-film/">
+            <span>OpenFilm</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+          </a>
+        
+      </nav>
+      <button class="to-top" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5"/>
+          <circle class="progress" cx="8" cy="8" r="6.5" pathLength="1"/>
+        </svg>
+        回頂端 ↑
+      </button>
+    
+  </main>
+</body>
+</html>
