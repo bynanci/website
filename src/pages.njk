@@ -98,6 +98,13 @@ permalink: "{{ item.output }}"
             {{ text('View on GitHub','在 GitHub 查看原始碼') }}{{ arrow() }}
           </a>
         {% else %}
+          {% if item.followUp %}
+            <h2>{{ item.followUp.heading }}</h2>
+            {% for paragraph in item.followUp.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+          {% endif %}
+          {% if item.source %}
+            <a class="repository" href="{{ item.source.href | escape }}" target="_blank" rel="noopener noreferrer">{{ item.source.label }}</a>
+          {% endif %}
           <footer class="signature" lang="en">
             Nan Chun <img src="{{ assets }}seal.svg" width="20" height="20" alt="">
           </footer>

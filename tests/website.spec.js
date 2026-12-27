@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { unzipSync, strFromU8 } from 'fflate';
 
 const projects = ['open-film', 'storytelling', 'atelier', 'website-design-skill'];
-const entries = [...projects, 'essay-choices', 'essay-rendering'];
+const entries = [...projects, 'essay-ten-cups', 'essay-choices', 'essay-rendering'];
 const paths = ['/', ...entries.map(id => '/' + id + '/')];
 
 test('home lists the supplied work, software, essays and contact details', async ({ page }) => {
@@ -101,6 +101,17 @@ test('all index entries have bookmarkable pages, translations and return links',
     await expect(page).toHaveURL('/zh/');
     await page.locator('.language').click();
     await expect(page).toHaveURL('/');
+  }
+});
+
+test('the first AI field note keeps its method and source in both languages', async ({ page }) => {
+  for (const root of ['/', '/zh/']) {
+    await page.goto(root + 'essay-ten-cups/');
+    const article = page.locator('article');
+    await expect(article.locator('h2')).toHaveCount(2);
+    await expect(article).toContainText('Copilot');
+    await expect(article.locator('a.repository')).toHaveAttribute('href',
+      'https://github.com/bynanci/website-design-skill/blob/2a1acc8e948a97ed1736ec7380b7dc00405f8967/examples/responsive-dashboard/input/current-page.md');
   }
 });
 
