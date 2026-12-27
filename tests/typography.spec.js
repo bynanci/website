@@ -66,7 +66,7 @@ test('a fragment link can reveal the research without scripts', async ({ browser
 });
 
 test('larger text and extra word spacing keep controls on screen', async ({ page }) => {
-  for (const route of ['/', '/zh/', '/zh/atelier/', '/storytelling/', '/website-design-skill/', '/zh/essay-choices/']) {
+  for (const route of ['/', '/zh/', '/zh/atelier/', '/storytelling/', '/website-design-skill/', '/zh/essay-choices/', '/essay-ten-cups/', '/zh/essay-ten-cups/']) {
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);
     const preferences = [

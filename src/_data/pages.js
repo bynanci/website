@@ -72,6 +72,41 @@ function entries(zh) {
   ];
   const writing = [
     {
+      id: 'essay-ten-cups',
+      title: t('Ten more cups. Another barista?', '多賣十杯，早班要加人嗎？'),
+      subtitle: t('90 days with AI · 01 · Writing the answer key first', 'AI 90 天實驗・01　先寫下怎樣才算答對'),
+      meta: t('Dec 2026', '2026 年 12 月'),
+      detail: t('28 December 2026', '2026 年 12 月 28 日'),
+      intro: t(
+        'Imagine a café that sold 80 cups on Saturday and 90 on Sunday. I can fit the extra ten cups and a neat little green arrow on a dashboard. Then the owner asks, “Should I bring someone else in for the opening shift next Sunday?”',
+        '假設一家咖啡店週六賣了 80 杯，週日賣了 90 杯。在儀表板上，我可以把多賣的十杯配上一個小小的綠色箭頭。店長看了一眼，問我：「下週日早上開店，要不要多排一個人？」'
+      ),
+      heading: t('Two ways to sell 90 cups', '同樣的 90 杯，兩種早晨'),
+      paragraphs: [
+        t('The café was open for eight hours on Saturday and ten on Sunday. That works out to ten cups an hour on Saturday and nine on Sunday. Now the arrow points down. I still owe the owner an answer.',
+          '週六開了 8 小時，週日開了 10 小時。換算下來，週六平均每小時賣 10 杯，週日賣 9 杯。這回箭頭朝下了，我還是答不出店長的問題。'),
+        t('I wrote out two Sundays and checked the sums. On one, the café sells nine cups every hour. On the other, it sells 45 in the first hour and five in each of the remaining nine. The barista makes five times as many drinks in that first hour, yet the two Sundays look identical on either card.',
+          '我試著把這 90 杯分成兩種賣法。一種是每小時都賣 9 杯。另一種是開門第一個小時就賣了 45 杯，往後九個小時各賣 5 杯。第二個早晨，頭一小時的出杯量是第一個早晨的五倍，儀表板上的總杯數和平均值卻一模一樣。'),
+        t('Before adding another chart, I’d put a question under the arrow. “How long did people wait for their coffee in the first hour, and how many people were behind the counter?” Even 45 cups can’t tell me how long the line was.',
+          '比起再加一張圖，我想先在箭頭下方留一句追問：「開店後第一個小時，客人等了多久才拿到咖啡？當時吧台有幾個人？」光看那 45 杯，連隊伍排了多長都猜不準。')
+      ],
+      followUp: {
+        heading: t('What I want to catch in the first draft', '第一份回答裡，我想找的是什麼'),
+        paragraphs: [
+          t('The café is a made-up example. To set up my AI experiment, I used a fictional dashboard for someone preparing for a client meeting. I put together five requirements exercises, a separate answer key and a log. For each exercise I wrote down which claims the source supports and where a person still has to decide.',
+            '咖啡店是我另外舉的例子。準備這次實驗時，我用一份虛構的會前儀表板需求，整理出五道題目，另存了答案鍵和紀錄表。每一題，我都先寫下哪些話能從原文找到依據，哪些地方還得留給人決定。'),
+          t('If I quietly edit “add a barista” into “check the wait time,” the final draft hides the most important edit I made. So I’ll save all five first responses from Copilot before opening the key, keep my revisions alongside them and time the review separately.',
+            '假如我順手把「早班加一人」改成「先查等候時間」，最後交出去的稿子就看不出來，我在哪裡改變了整個建議。所以接下來，我會先收齊 Copilot 的五份原始回答，再打開答案鍵。修稿另存，核對花的時間也分開記。'),
+          t('The café numbers add up. I don’t yet have scores or review times for the five exercises, so I can’t say whether Copilot saved me time. What I want to find in the first draft is the sentence where I have to put the question mark back in.',
+            '咖啡店的兩組數字驗算過了。五道題還沒有可核對的評分和審稿時間，現在談 Copilot 省了多少時間還太早。讀第一份回答時，我想找找看，有沒有哪一句，得由我把問號加回去。')
+        ],
+      },
+      source: {
+        href: 'https://github.com/bynanci/website-design-skill/blob/2a1acc8e948a97ed1736ec7380b7dc00405f8967/examples/responsive-dashboard/input/current-page.md',
+        label: t('Read the fictional dashboard brief', '閱讀合成儀表板需求原文'),
+      },
+    },
+    {
       id: 'essay-choices',
       subtitle: t('Why quiet constraints beat infinite variations', '為什麼簡單的限制比無限變化更有力量'),
       title: t('Reducing choices in the AI era', '在 AI 時代減少過多的選擇'),
