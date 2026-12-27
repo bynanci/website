@@ -73,67 +73,86 @@ function entries(zh) {
   const writing = [
     {
       id: 'essay-ten-cups',
-      title: t('Ten more cups. Another barista?', '多賣十杯，早班要加人嗎？'),
+      title: t('Ten more cups. Another barista?', '多賣了十杯咖啡，早班要不要多排一個人？'),
       subtitle: t('90 days with AI · 01 · The 8:59 coffee', 'AI 90 天實驗・01　八點五十九分的那杯咖啡'),
       meta: t('Dec 2026', '2026 年 12 月'),
       detail: t('28 December 2026', '2026 年 12 月 28 日'),
       intro: t(
         'You pay for a coffee at 8:59 and pick it up at 9:11. I’m drawing a bar chart of the morning rush. Which bar gets your cup?',
-        '你八點五十九分付了錢，九點十一分才拿到咖啡。我要畫一張長條圖，一小時一根。你這杯，算八點的還是九點的？'
+        '假設我趕著上班，順路買杯拿鐵。八點五十九分結帳，在店門口等到九點十一分才拿到。我大概會忍不住嘀咕：「做一杯拿鐵要十二分鐘喔？」'
       ),
-      heading: t('From the till to the espresso machine', '我把「賣了」寫成了「出杯」'),
-      paragraphs: [
-        t('I made up a café for a piece about reviewing AI answers. Rereading my first draft, I found a problem with one of mine.',
-          '我虛構了一家咖啡店，想拿它示範怎麼挑出 AI 回答裡的毛病。重讀初稿，先挑到自己的。'),
-        t('The café sold 80 cups on Saturday and 90 on Sunday. The owner wants to know whether to put another person on the opening shift next Sunday. I tried spreading those 90 sales evenly over ten hours, then putting 45 in the first hour and five in each hour after that. Same total, same hourly average, two very different mornings.',
-          '店裡週六賣了 80 杯，週日賣了 90 杯。多賣了十杯，下週日早班要不要多排一個人？我把週日的 90 杯排了兩遍。頭一遍，十個鐘頭各賣 9 杯。第二遍，開店第一小時就賣掉 45 杯，往後每小時各賣 5 杯。算了一下，總數和平均都對得上。'),
-        t('Then I wrote that the barista “makes five times as many drinks” in the first hour. How did I get from the time the till rang to the time the coffee was ready?',
-          '接著我寫，第二種早晨，頭一小時的「出杯量」是第一種的五倍。寫得很順。可我只寫了幾點賣掉，怎麼連吧台幾點做好咖啡都知道？'),
-        t('I cut the example down to three tickets, one coffee each. The shop opens at eight. For now I’ll measure from payment to pickup, leaving out the time in line.',
-          '我把例子縮到只剩三張單，一張一杯。店裡八點開門，先把排隊點餐的時間擱在一旁，從付錢算到取餐。')
-      ],
+      heading: t('From the till to the espresso machine', '我等了十二分鐘，店員做了多久？'),
+      paragraphs: t(
+        [
+          'I made up a café for a piece about reviewing AI answers. Rereading my first draft, I found a problem with one of mine.',
+          'The café sold 80 cups on Saturday and 90 on Sunday. The owner wants to know whether to put another person on the opening shift next Sunday. I tried spreading those 90 sales evenly over ten hours, then putting 45 in the first hour and five in each hour after that. Same total, same hourly average, two very different mornings.',
+          'Then I wrote that the barista “makes five times as many drinks” in the first hour. How did I get from the time the till rang to the time the coffee was ready?',
+          'I cut the example down to three tickets, one coffee each. The shop opens at eight. For now I’ll measure from payment to pickup, leaving out the time in line.'
+        ],
+        [
+          '搞不好前面還有好幾張單，輪到我這杯，店員兩分鐘就做好了。',
+          '這篇文章的初稿裡也有個類似的誤會。當時我拿一家虛構的咖啡店當例子，星期六賣了 80 杯咖啡，星期天賣了 90 杯。多賣了十杯，下星期天早班要不要多排一個人？',
+          '這得看那 90 杯都賣在什麼時候。一天營業十個小時，每小時賣 9 杯，剛好 90 杯。要是光第一個小時就賣了 45 杯，接下來每小時各賣 5 杯，加起來也是 90 杯。',
+          '我把 45 除以 9，順手寫下「出杯量是五倍」。回頭一讀才覺得不對勁。我明明只算了賣出幾杯，怎麼就知道吧台做了幾杯？',
+          '拿我那杯拿鐵來說，算八點到九點的業績，這杯算在內。看取餐時間，就得算到九點以後。至於咖啡幾點做好，兩邊都沒記。',
+          '那如果改看客人結完帳以後，平均要等多久才能拿到咖啡呢？'
+        ]
+      ),
       example: {
-        caption: t('Three made-up tickets, seen at 9:11', '九點十一分回頭看這三張單'),
-        columns: [t('Paid', '付款'), t('Picked up', '取餐'), t('Elapsed', '相隔')],
+        caption: t('Three made-up tickets, seen at 9:11', '假設早上八點到九點只有三筆訂單，每人點一杯'),
+        columns: [t('Paid', '結帳'), t('Picked up', '取餐'), t('Elapsed', '等了多久')],
         rows: [
           ['08:52', '08:55', t('3 min', '3 分鐘')],
           ['08:56', '09:03', t('7 min', '7 分鐘')],
           ['08:59', '09:11', t('12 min', '12 分鐘')]
         ],
-        paragraphs: [
-          t('Now cover the last two rows to the right of the payment times. It’s nine o’clock. One person has their coffee. The other two paid four minutes ago and one minute ago.',
-            '用手遮住右下角那四格。現在是九點整。第一杯已經取走了，另外兩杯，一杯四分鐘前付的錢，一杯一分鐘前。'),
-          t('If I queried the API at nine, the last two pickup times would be null. Before subtracting one timestamp from another, I’d be sorely tempted to write this.',
-            '假設我九點整打 API，後兩筆的取餐時間都是 null。我寫這個元件時，大概會在兩個時間相減之前，順手加上這行。')
-        ],
+        paragraphs: t(
+          [
+            'Now cover the last two rows to the right of the payment times. It’s nine o’clock. One person has their coffee. The other two paid four minutes ago and one minute ago.',
+            'If I queried the API at nine, the last two pickup times would be null. Before subtracting one timestamp from another, I’d be sorely tempted to write this.'
+          ],
+          [
+            '這張表得等到九點十一分才填得完。店長要是九點整就打開儀表板，後面兩筆訂單的取餐時間都還是空的。',
+            '如果 API 用 null 表示還沒取餐，這個功能交給我寫，我很可能會先加上這行。'
+          ]
+        ),
         code: 'orders.filter(o => o.pickedUpAt != null)',
         after: t('I average the one remaining ticket and get a perfectly tidy “Average wait · 3 min”. Four minutes have already passed since the second customer paid. The espresso machine could break down right now and, until somebody picked up another cup, the number would stay at three.',
-          '剩下那一筆拿去算平均，畫面上就會出現一行工整的「平均等候 3 分鐘」。第二個人付完錢到現在，已經過了四分鐘。更妙的是，假如此刻咖啡機壞了，只要接下來一杯都沒人拿走，這個數字就會一直很好看。')
+          '濾掉後兩筆再算平均，畫面上就會顯示「平均等候時間 3 分鐘」。就算咖啡機當場壞掉，接下來半個小時都沒人拿到咖啡，店長看到的還是 3 分鐘。')
       },
       followUp: {
-        heading: t('What the owner sees at nine', '九點整，我會讓店長看到什麼'),
-        paragraphs: [
-          t('I put the three tickets in a test. At nine I’d like the screen to say “3 paid, 1 picked up. Of the 2 still unclaimed, the oldest was paid for 4 minutes ago.” At 9:11 I can go back to everyone who paid between eight and nine and average all three waits. It comes to seven minutes and twenty seconds.',
-            '我把這三張單寫進測試裡。九點整，我希望畫面上寫著「已付款 3 杯，已取 1 杯。還沒取的 2 杯，最早一筆是 4 分鐘前付的。」到了九點十一分，再回頭算八點到九點之間付錢的那批人，三筆都算進去，平均是 7 分 20 秒。'),
-          t('Would I put someone else on the shift? I’d like to know when the last drink was ready. Suppose the barista called your name at 9:01 and the cup sat on the counter for ten minutes. I’d be curious where you were standing and whether you could hear the call.',
-            '那早班到底要不要加人？我還想知道最後一杯是幾點做好的。假如九點零一分就叫了號，那杯咖啡在吧台擺了整整十分鐘。我倒想先站到你等咖啡的地方，聽聽看那裡聽不聽得見叫號。'),
-          t('For my actual experiment I wrote five requirements questions about a different, fictional dashboard used to prepare for a client meeting. I kept the answer key in a separate file so I could decide what earns a point before I read Copilot’s drafts. The café isn’t one of those five questions. It’s been a good way to check my marking.',
-            '這次要給 Copilot 的五道需求分析題，用的是另一份虛構的會前儀表板。我把答案另外存了一份，免得讀完它的回答，才臨時決定什麼該給分。咖啡店沒列在那五題裡。拿來試改自己的答案，倒很好用。'),
-          t('Take “Ask the owner for the average wait.” I’d have been inclined to give that a tick. It’s also a perfectly good instruction for building the three-minute card.',
-            '比方說，答案寫「建議向店長確認平均等候時間」，我本來大概會打個勾。照著這句話做，偏偏就能做出剛才那張三分鐘的卡片。'),
-          t('It’s too early to say whether Copilot will save me any time. I’ll time the reviews and keep the original sentences next to my edits. I’m curious how often I’ll need to pencil in a question like this.',
-            '現在還說不上用 Copilot 能省多少審稿時間。等我改那五份回答，除了計時，我想把原句留在旁邊，看看有幾次得自己補上這麼一句。'),
-          t('“At nine, where do I show the person who paid at 8:59?”',
-            '「九點整，八點五十九分付錢的那個人，畫面上看得到他嗎？」')
-        ],
+        heading: t('What the owner sees at nine', '還在等的那兩個人呢？'),
+        paragraphs: t(
+          [
+            'I put the three tickets in a test. At nine I’d like the screen to say “3 paid, 1 picked up. Of the 2 still unclaimed, the oldest was paid for 4 minutes ago.” At 9:11 I can go back to everyone who paid between eight and nine and average all three waits. It comes to seven minutes and twenty seconds.',
+            'Would I put someone else on the shift? I’d like to know when the last drink was ready. Suppose the barista called your name at 9:01 and the cup sat on the counter for ten minutes. I’d be curious where you were standing and whether you could hear the call.',
+            'For my actual experiment I wrote five requirements questions about a different, fictional dashboard used to prepare for a client meeting. I kept the answer key in a separate file so I could decide what earns a point before I read Copilot’s drafts. The café isn’t one of those five questions. It’s been a good way to check my marking.',
+            'Take “Ask the owner for the average wait.” I’d have been inclined to give that a tick. It’s also a perfectly good instruction for building the three-minute card.',
+            'It’s too early to say whether Copilot will save me any time. I’ll time the reviews and keep the original sentences next to my edits. I’m curious how often I’ll need to pencil in a question like this.',
+            '“At nine, where do I show the person who paid at 8:59?”'
+          ],
+          [
+            '我拿這三筆訂單寫了個測試，分兩個時間點來算。',
+            '九點整，只有第一位客人拿到咖啡。畫面上的 3 分鐘，其實就是他一個人等的時間。八點五十六分結帳的那位已經等了 4 分鐘，我也等了 1 分鐘。我們兩個都還在等，也都被那行 filter 濾掉了。',
+            '九點十一分，我拿到咖啡。這時候再回頭算，三個人分別等了 3 分鐘、7 分鐘和 12 分鐘，平均是 7 分 20 秒。',
+            '要是店長九點整想知道該不該進吧台幫忙，我會把這句話擺在平均值前面：「還有 2 位客人在等，其中一位已經等了 4 分鐘。」',
+            '至於下星期天要不要多排一個人，我還想知道那杯拿鐵是幾點叫號的。假如九點零一分就叫了號，咖啡卻在吧台擺了十分鐘，我會先到店門口站一下，聽聽看店員叫號的聲音傳不傳得出來。',
+            '寫到這裡，我回頭去看自己替 Copilot 出的題目。',
+            '我最近想試試看，給 Copilot 一份需求文件，它能不能看出哪些地方還得追問。我用一份虛構的儀表板需求出了五題，情境是業務出門拜訪客戶前，得先查一下客戶的近況。',
+            '為了避免看完答案才決定怎麼給分，我先把評分標準寫好。咖啡店沒出現在那五題裡，倒是幫我抓到了一個評分時很容易忽略的問題。',
+            '假如回答裡寫著「建議先確認客人平均要等多久」，我原本會打個勾。可是照這句話做下去，我還是會寫出上面那行 filter。',
+            '用 Copilot 有沒有比較快，得把我核對、修改的時間也算進去，再跟自己從頭寫比一比。除了計時，我還想把原句留下來，看看最後是哪些問題得靠我自己補問。',
+            '比方說，我人還站在店門口，店長從那個畫面看得出來我等了多久嗎？'
+          ]
+        ),
       },
       draft: {
         href: 'https://github.com/bynanci/website/blob/e167d8b31b36952de90585ad6b9e0162d00789b1/src/_data/pages.js#L80-L91',
-        label: t('Where I changed the verb in the first draft', '初稿裡的「賣了」和「出杯量」'),
+        label: t('Where I changed the verb in the first draft', '初稿裡提到「出杯量」的那一段'),
       },
       source: {
         href: 'https://github.com/bynanci/website-design-skill/blob/2a1acc8e948a97ed1736ec7380b7dc00405f8967/examples/responsive-dashboard/input/current-page.md',
-        label: t('Read the fictional dashboard brief', '閱讀合成儀表板需求原文'),
+        label: t('Read the fictional dashboard brief', '五道題目用的儀表板需求範例（英文）'),
       },
     },
     {
