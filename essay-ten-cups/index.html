@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ten more cups. Another barista? — Nan Chun</title>
-  <meta name="description" content="Imagine a café that sold 80 cups on Saturday and 90 on Sunday. I can fit the extra ten cups and a neat little green arrow on a dashboard. Then the owner asks, “Should I bring someone else in for the opening shift next Sunday?”">
+  <meta name="description" content="You pay for a coffee at 8:59 and pick it up at 9:11. I’m drawing a bar chart of the morning rush. Which bar gets your cup?">
   <meta name="author" content="Nan Chun">
   <meta name="theme-color" content="#f8f6ef">
   <link rel="alternate" hreflang="en" href="./">
@@ -56,18 +56,42 @@
     
       <article data-project="essay-ten-cups">
         <h1>Ten more cups. Another barista?</h1>
-        <p class="subtitle">90 days with AI · 01 · Writing the answer key first</p>
-        <p>Imagine a café that sold 80 cups on Saturday and 90 on Sunday. I can fit the extra ten cups and a neat little green arrow on a dashboard. Then the owner asks, “Should I bring someone else in for the opening shift next Sunday?”</p>
+        <p class="subtitle">90 days with AI · 01 · The 8:59 coffee</p>
+        <p>You pay for a coffee at 8:59 and pick it up at 9:11. I’m drawing a bar chart of the morning rush. Which bar gets your cup?</p>
         
-        <h2>Two ways to sell 90 cups</h2>
-        <p>The café was open for eight hours on Saturday and ten on Sunday. That works out to ten cups an hour on Saturday and nine on Sunday. Now the arrow points down. I still owe the owner an answer.</p><p>I wrote out two Sundays and checked the sums. On one, the café sells nine cups every hour. On the other, it sells 45 in the first hour and five in each of the remaining nine. The barista makes five times as many drinks in that first hour, yet the two Sundays look identical on either card.</p><p>Before adding another chart, I’d put a question under the arrow. “How long did people wait for their coffee in the first hour, and how many people were behind the counter?” Even 45 cups can’t tell me how long the line was.</p>
+        <h2>From the till to the espresso machine</h2>
+        <p>I made up a café for a piece about reviewing AI answers. Rereading my first draft, I found a problem with one of mine.</p><p>The café sold 80 cups on Saturday and 90 on Sunday. The owner wants to know whether to put another person on the opening shift next Sunday. I tried spreading those 90 sales evenly over ten hours, then putting 45 in the first hour and five in each hour after that. Same total, same hourly average, two very different mornings.</p><p>Then I wrote that the barista “makes five times as many drinks” in the first hour. How did I get from the time the till rang to the time the coffee was ready?</p><p>I cut the example down to three tickets, one coffee each. The shop opens at eight. For now I’ll measure from payment to pickup, leaving out the time in line.</p>
         
           
-            <h2>What I want to catch in the first draft</h2>
-            <p>The café is a made-up example. To set up my AI experiment, I used a fictional dashboard for someone preparing for a client meeting. I put together five requirements exercises, a separate answer key and a log. For each exercise I wrote down which claims the source supports and where a person still has to decide.</p><p>If I quietly edit “add a barista” into “check the wait time,” the final draft hides the most important edit I made. So I’ll save all five first responses from Copilot before opening the key, keep my revisions alongside them and time the review separately.</p><p>The café numbers add up. I don’t yet have scores or review times for the five exercises, so I can’t say whether Copilot saved me time. What I want to find in the first draft is the sentence where I have to put the question mark back in.</p>
+            <table class="essay-table">
+              <caption>Three made-up tickets, seen at 9:11</caption>
+              <thead>
+                <tr><th scope="col">Paid</th><th scope="col">Picked up</th><th scope="col">Elapsed</th></tr>
+              </thead>
+              <tbody>
+                
+                  <tr><td>08:52</td><td>08:55</td><td>3 min</td></tr>
+                
+                  <tr><td>08:56</td><td>09:03</td><td>7 min</td></tr>
+                
+                  <tr><td>08:59</td><td>09:11</td><td>12 min</td></tr>
+                
+              </tbody>
+            </table>
+            <p>Now cover the last two rows to the right of the payment times. It’s nine o’clock. One person has their coffee. The other two paid four minutes ago and one minute ago.</p><p>If I queried the API at nine, the last two pickup times would be null. Before subtracting one timestamp from another, I’d be sorely tempted to write this.</p>
+            <p class="essay-code"><code>orders.filter(o =&gt; o.pickedUpAt != null)</code></p>
+            <p>I average the one remaining ticket and get a perfectly tidy “Average wait · 3 min”. Four minutes have already passed since the second customer paid. The espresso machine could break down right now and, until somebody picked up another cup, the number would stay at three.</p>
+          
+            <h2>What the owner sees at nine</h2>
+            <p>I put the three tickets in a test. At nine I’d like the screen to say “3 paid, 1 picked up. Of the 2 still unclaimed, the oldest was paid for 4 minutes ago.” At 9:11 I can go back to everyone who paid between eight and nine and average all three waits. It comes to seven minutes and twenty seconds.</p><p>Would I put someone else on the shift? I’d like to know when the last drink was ready. Suppose the barista called your name at 9:01 and the cup sat on the counter for ten minutes. I’d be curious where you were standing and whether you could hear the call.</p><p>For my actual experiment I wrote five requirements questions about a different, fictional dashboard used to prepare for a client meeting. I kept the answer key in a separate file so I could decide what earns a point before I read Copilot’s drafts. The café isn’t one of those five questions. It’s been a good way to check my marking.</p><p>Take “Ask the owner for the average wait.” I’d have been inclined to give that a tick. It’s also a perfectly good instruction for building the three-minute card.</p><p>It’s too early to say whether Copilot will save me any time. I’ll time the reviews and keep the original sentences next to my edits. I’m curious how often I’ll need to pencil in a question like this.</p><p>“At nine, where do I show the person who paid at 8:59?”</p>
           
           
-            <a class="repository" href="https://github.com/bynanci/website-design-skill/blob/2a1acc8e948a97ed1736ec7380b7dc00405f8967/examples/responsive-dashboard/input/current-page.md" target="_blank" rel="noopener noreferrer">Read the fictional dashboard brief</a>
+            <ul class="essay-sources">
+              
+                <li><a href="https://github.com/bynanci/website/blob/e167d8b31b36952de90585ad6b9e0162d00789b1/src/_data/pages.js#L80-L91" target="_blank" rel="noopener noreferrer">Where I changed the verb in the first draft</a></li>
+              
+              <li><a class="repository" href="https://github.com/bynanci/website-design-skill/blob/2a1acc8e948a97ed1736ec7380b7dc00405f8967/examples/responsive-dashboard/input/current-page.md" target="_blank" rel="noopener noreferrer">Read the fictional dashboard brief</a></li>
+            </ul>
           
           <footer class="signature" lang="en">
             Nan Chun <img src="../assets/seal.svg" width="20" height="20" alt="">

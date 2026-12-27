@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>多賣十杯，早班要加人嗎？ — Nan Chun</title>
-  <meta name="description" content="假設一家咖啡店週六賣了 80 杯，週日賣了 90 杯。在儀表板上，我可以把多賣的十杯配上一個小小的綠色箭頭。店長看了一眼，問我：「下週日早上開店，要不要多排一個人？」">
+  <meta name="description" content="你八點五十九分付了錢，九點十一分才拿到咖啡。我要畫一張長條圖，一小時一根。你這杯，算八點的還是九點的？">
   <meta name="author" content="Nan Chun">
   <meta name="theme-color" content="#f8f6ef">
   <link rel="alternate" hreflang="zh-Hant" href="./">
@@ -56,18 +56,42 @@
     
       <article data-project="essay-ten-cups">
         <h1>多賣十杯，早班要加人嗎？</h1>
-        <p class="subtitle">AI 90 天實驗・01　先寫下怎樣才算答對</p>
-        <p>假設一家咖啡店週六賣了 80 杯，週日賣了 90 杯。在儀表板上，我可以把多賣的十杯配上一個小小的綠色箭頭。店長看了一眼，問我：「下週日早上開店，要不要多排一個人？」</p>
+        <p class="subtitle">AI 90 天實驗・01　八點五十九分的那杯咖啡</p>
+        <p>你八點五十九分付了錢，九點十一分才拿到咖啡。我要畫一張長條圖，一小時一根。你這杯，算八點的還是九點的？</p>
         
-        <h2>同樣的 90 杯，兩種早晨</h2>
-        <p>週六開了 8 小時，週日開了 10 小時。換算下來，週六平均每小時賣 10 杯，週日賣 9 杯。這回箭頭朝下了，我還是答不出店長的問題。</p><p>我試著把這 90 杯分成兩種賣法。一種是每小時都賣 9 杯。另一種是開門第一個小時就賣了 45 杯，往後九個小時各賣 5 杯。第二個早晨，頭一小時的出杯量是第一個早晨的五倍，儀表板上的總杯數和平均值卻一模一樣。</p><p>比起再加一張圖，我想先在箭頭下方留一句追問：「開店後第一個小時，客人等了多久才拿到咖啡？當時吧台有幾個人？」光看那 45 杯，連隊伍排了多長都猜不準。</p>
+        <h2>我把「賣了」寫成了「出杯」</h2>
+        <p>我虛構了一家咖啡店，想拿它示範怎麼挑出 AI 回答裡的毛病。重讀初稿，先挑到自己的。</p><p>店裡週六賣了 80 杯，週日賣了 90 杯。多賣了十杯，下週日早班要不要多排一個人？我把週日的 90 杯排了兩遍。頭一遍，十個鐘頭各賣 9 杯。第二遍，開店第一小時就賣掉 45 杯，往後每小時各賣 5 杯。算了一下，總數和平均都對得上。</p><p>接著我寫，第二種早晨，頭一小時的「出杯量」是第一種的五倍。寫得很順。可我只寫了幾點賣掉，怎麼連吧台幾點做好咖啡都知道？</p><p>我把例子縮到只剩三張單，一張一杯。店裡八點開門，先把排隊點餐的時間擱在一旁，從付錢算到取餐。</p>
         
           
-            <h2>第一份回答裡，我想找的是什麼</h2>
-            <p>咖啡店是我另外舉的例子。準備這次實驗時，我用一份虛構的會前儀表板需求，整理出五道題目，另存了答案鍵和紀錄表。每一題，我都先寫下哪些話能從原文找到依據，哪些地方還得留給人決定。</p><p>假如我順手把「早班加一人」改成「先查等候時間」，最後交出去的稿子就看不出來，我在哪裡改變了整個建議。所以接下來，我會先收齊 Copilot 的五份原始回答，再打開答案鍵。修稿另存，核對花的時間也分開記。</p><p>咖啡店的兩組數字驗算過了。五道題還沒有可核對的評分和審稿時間，現在談 Copilot 省了多少時間還太早。讀第一份回答時，我想找找看，有沒有哪一句，得由我把問號加回去。</p>
+            <table class="essay-table">
+              <caption>九點十一分回頭看這三張單</caption>
+              <thead>
+                <tr><th scope="col">付款</th><th scope="col">取餐</th><th scope="col">相隔</th></tr>
+              </thead>
+              <tbody>
+                
+                  <tr><td>08:52</td><td>08:55</td><td>3 分鐘</td></tr>
+                
+                  <tr><td>08:56</td><td>09:03</td><td>7 分鐘</td></tr>
+                
+                  <tr><td>08:59</td><td>09:11</td><td>12 分鐘</td></tr>
+                
+              </tbody>
+            </table>
+            <p>用手遮住右下角那四格。現在是九點整。第一杯已經取走了，另外兩杯，一杯四分鐘前付的錢，一杯一分鐘前。</p><p>假設我九點整打 API，後兩筆的取餐時間都是 null。我寫這個元件時，大概會在兩個時間相減之前，順手加上這行。</p>
+            <p class="essay-code"><code>orders.filter(o =&gt; o.pickedUpAt != null)</code></p>
+            <p>剩下那一筆拿去算平均，畫面上就會出現一行工整的「平均等候 3 分鐘」。第二個人付完錢到現在，已經過了四分鐘。更妙的是，假如此刻咖啡機壞了，只要接下來一杯都沒人拿走，這個數字就會一直很好看。</p>
+          
+            <h2>九點整，我會讓店長看到什麼</h2>
+            <p>我把這三張單寫進測試裡。九點整，我希望畫面上寫著「已付款 3 杯，已取 1 杯。還沒取的 2 杯，最早一筆是 4 分鐘前付的。」到了九點十一分，再回頭算八點到九點之間付錢的那批人，三筆都算進去，平均是 7 分 20 秒。</p><p>那早班到底要不要加人？我還想知道最後一杯是幾點做好的。假如九點零一分就叫了號，那杯咖啡在吧台擺了整整十分鐘。我倒想先站到你等咖啡的地方，聽聽看那裡聽不聽得見叫號。</p><p>這次要給 Copilot 的五道需求分析題，用的是另一份虛構的會前儀表板。我把答案另外存了一份，免得讀完它的回答，才臨時決定什麼該給分。咖啡店沒列在那五題裡。拿來試改自己的答案，倒很好用。</p><p>比方說，答案寫「建議向店長確認平均等候時間」，我本來大概會打個勾。照著這句話做，偏偏就能做出剛才那張三分鐘的卡片。</p><p>現在還說不上用 Copilot 能省多少審稿時間。等我改那五份回答，除了計時，我想把原句留在旁邊，看看有幾次得自己補上這麼一句。</p><p>「九點整，八點五十九分付錢的那個人，畫面上看得到他嗎？」</p>
           
           
-            <a class="repository" href="https://github.com/bynanci/website-design-skill/blob/2a1acc8e948a97ed1736ec7380b7dc00405f8967/examples/responsive-dashboard/input/current-page.md" target="_blank" rel="noopener noreferrer">閱讀合成儀表板需求原文</a>
+            <ul class="essay-sources">
+              
+                <li><a href="https://github.com/bynanci/website/blob/e167d8b31b36952de90585ad6b9e0162d00789b1/src/_data/pages.js#L80-L91" target="_blank" rel="noopener noreferrer">初稿裡的「賣了」和「出杯量」</a></li>
+              
+              <li><a class="repository" href="https://github.com/bynanci/website-design-skill/blob/2a1acc8e948a97ed1736ec7380b7dc00405f8967/examples/responsive-dashboard/input/current-page.md" target="_blank" rel="noopener noreferrer">閱讀合成儀表板需求原文</a></li>
+            </ul>
           
           <footer class="signature" lang="en">
             Nan Chun <img src="../../assets/seal.svg" width="20" height="20" alt="">

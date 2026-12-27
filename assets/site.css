@@ -444,6 +444,31 @@ article h2 { margin-top: 1.75em; font-weight: 510; font-size: 1.32em; line-heigh
 article h2:lang(zh-Hant) { letter-spacing: .065em; font-size: 1.235em; }
 article p { margin-top: 1.2em; text-wrap: pretty; }
 article h2 + p { margin-top: .65em; }
+.essay-table {
+  width: 100%;
+  margin: 1.85em auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font: .9rem/1.65 var(--annotation);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.essay-table caption { text-align: start; color: var(--slate); margin-bottom: .55em; }
+.essay-table :is(th, td) { padding: .55em 0; text-align: center; border-bottom: 1px solid var(--hairline); }
+.essay-table :is(th, td):first-child { text-align: start; }
+.essay-table :is(th, td):last-child { text-align: end; }
+.essay-table th { font-weight: 500; color: var(--slate); border-top: 1px solid var(--hairline); }
+.essay-table tbody tr:last-child { color: var(--cinnabar); }
+.essay-code {
+  color: var(--marginalia);
+  font: .9rem/1.7 ui-monospace, monospace;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.essay-sources { margin-top: 2.6em; font-size: 1rem; color: var(--slate); }
+.essay-sources li + li { margin-top: .55em; }
+.essay-sources a { display: inline; margin: 0; border-bottom: 1px solid var(--mist); font-size: inherit; }
+.essay-sources a:hover { color: var(--cinnabar); }
 article .repository:lang(zh-Hant) { font-size: 1rem; }
 .signature {
   display: flex;
