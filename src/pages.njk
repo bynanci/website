@@ -98,12 +98,33 @@ permalink: "{{ item.output }}"
             {{ text('View on GitHub','在 GitHub 查看原始碼') }}{{ arrow() }}
           </a>
         {% else %}
+          {% if item.example %}
+            <table class="essay-table">
+              <caption>{{ item.example.caption }}</caption>
+              <thead>
+                <tr>{% for label in item.example.columns %}<th scope="col">{{ label }}</th>{% endfor %}</tr>
+              </thead>
+              <tbody>
+                {% for row in item.example.rows %}
+                  <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% for paragraph in item.example.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+            <p class="essay-code"><code>{{ item.example.code | escape }}</code></p>
+            <p>{{ item.example.after }}</p>
+          {% endif -%}
           {% if item.followUp %}
             <h2>{{ item.followUp.heading }}</h2>
             {% for paragraph in item.followUp.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
           {% endif %}
           {% if item.source %}
-            <a class="repository" href="{{ item.source.href | escape }}" target="_blank" rel="noopener noreferrer">{{ item.source.label }}</a>
+            <ul class="essay-sources">
+              {% if item.draft %}
+                <li><a href="{{ item.draft.href | escape }}" target="_blank" rel="noopener noreferrer">{{ item.draft.label }}</a></li>
+              {% endif %}
+              <li><a class="repository" href="{{ item.source.href | escape }}" target="_blank" rel="noopener noreferrer">{{ item.source.label }}</a></li>
+            </ul>
           {% endif %}
           <footer class="signature" lang="en">
             Nan Chun <img src="{{ assets }}seal.svg" width="20" height="20" alt="">

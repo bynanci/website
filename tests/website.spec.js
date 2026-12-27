@@ -115,6 +115,43 @@ test('the first AI field note keeps its method and source in both languages', as
   }
 });
 
+test('the café example counts every paid ticket, including orders still open at nine', async ({ page }) => {
+  const minutes = time => {
+    const [hour, minute] = time.split(':').map(Number);
+    return hour * 60 + minute;
+  };
+  const nine = minutes('09:00');
+  for (const root of ['/', '/zh/']) {
+    await page.goto(root + 'essay-ten-cups/');
+    const article = page.locator('article');
+    const rows = await article.locator('tbody tr').evaluateAll(trs =>
+      trs.map(tr => [...tr.cells].map(cell => cell.textContent)));
+    expect(rows).toHaveLength(3);
+    const tickets = rows.map(([paid, pickup, duration]) => {
+      const paidAt = minutes(paid);
+      const pickedUpAt = minutes(pickup);
+      expect(pickedUpAt - paidAt).toBe(parseInt(duration, 10));
+      return { paidAt, pickedUpAt };
+    });
+    const batch = tickets.filter(o => o.paidAt >= minutes('08:00') && o.paidAt < nine);
+    expect(batch).toHaveLength(3);
+    const orders = batch.map(o => ({ ...o, pickedUpAt: o.pickedUpAt <= nine ? o.pickedUpAt : null }));
+    await expect(article.locator('code')).toHaveText('orders.filter(o => o.pickedUpAt != null)');
+    const collected = orders.filter(o => o.pickedUpAt != null);
+    const pending = orders.filter(o => o.pickedUpAt == null);
+    const meanSeconds = group =>
+      group.reduce((sum, o) => sum + (o.pickedUpAt - o.paidAt) * 60, 0) / group.length;
+    expect(collected).toHaveLength(1);
+    expect(meanSeconds(collected)).toBe(180);
+    expect(pending.map(o => nine - o.paidAt)).toEqual([4, 1]);
+    expect(Math.max(...batch.map(o => o.pickedUpAt))).toBe(minutes('09:11'));
+    expect(meanSeconds(batch)).toBe(440);
+    await expect(article).toContainText(root === '/' ? 'seven minutes and twenty seconds' : '7 分 20 秒');
+    await expect(article.locator('.essay-sources a').first()).toHaveAttribute('href',
+      'https://github.com/bynanci/website/blob/e167d8b31b36952de90585ad6b9e0162d00789b1/src/_data/pages.js#L80-L91');
+  }
+});
+
 test('copy uses the clipboard and the blocked path selects the address', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-write', 'clipboard-read']);
   await page.goto('/');
