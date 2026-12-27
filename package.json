@@ -1,0 +1,23 @@
+{
+  "name": "bynanci-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "eleventy --serve --port=3000",
+    "build": "eleventy",
+    "build:preview": "npm run build && node scripts/build-preview.js",
+    "test": "npm run build:preview && playwright test"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.2.0",
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@playwright/test": "1.66.1",
+    "fflate": "0.8.4"
+  }
+}

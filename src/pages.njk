@@ -1,0 +1,129 @@
+---
+pagination:
+  data: pages
+  size: 1
+  alias: item
+permalink: "{{ item.output }}"
+---
+{%- set zh = item.zh -%}
+{%- set root = item.root -%}
+{%- set assets = root + 'assets/' -%}
+{%- set email = 'mark36949@gmail.com' -%}
+{%- set profile = 'https://github.com/bynanci' -%}
+{%- macro text(en, tc) -%}{{ tc if zh else en }}{%- endmacro -%}
+{%- macro arrow() -%}
+<svg class="external" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <path d="M4 12 12 4M5 4h7v7"/>
+</svg>
+{%- endmacro -%}
+{%- from "demo.njk" import sample with context -%}
+<!doctype html>
+<html lang="{{ item.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ item.title }} — {{ 'Nan Chun' if item.id else 'bynanci' }}</title>
+  <meta name="description" content="{{ item.intro | escape }}">
+  <meta name="author" content="Nan Chun">
+  <meta name="theme-color" content="#f8f6ef">
+  <link rel="alternate" hreflang="{{ item.lang }}" href="./">
+  <link rel="alternate" hreflang="{{ text('zh-Hant','en') }}" href="{{ item.alternate }}">
+  <link rel="icon" href="{{ assets }}seal.svg" type="image/svg+xml">
+  <script>
+    // Apply the visitor's choice before the paper is painted.
+    try {
+      if (localStorage.getItem('bynanci-night') === 'true') document.documentElement.dataset.night = '';
+    } catch { /* Storage is optional, including in the offline edition. */ }
+  </script>
+  <link rel="preload" href="{{ assets }}paper.webp" as="image">
+  <link rel="preload" href="{{ assets }}newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  {% if zh %}<link rel="preload" href="{{ assets }}serif-tc.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
+  <link rel="stylesheet" href="{{ assets }}site.css">
+  {% if not item.id or item.id == 'open-film' %}
+    <script defer src="{{ assets }}film.js"></script>
+  {% endif %}
+  <script defer src="{{ assets }}site.js"></script>
+  <script defer src="{{ assets }}ink.js"></script>
+</head>
+<body{% if not item.id %} data-paper="{{ assets }}paper.webp" data-stamp="{{ assets }}seal.svg"{% endif %}>
+  <main class="{{ 'reading' if item.id else 'index' }}">
+    <header class="masthead">
+      {% if item.id %}
+        <a class="home" href="../">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>Nan Chun
+        </a>
+      {% else %}
+        <div class="identity">
+          <h1>Nan Chun</h1>
+          <img class="seal" src="{{ assets }}seal.svg" width="30" height="30" alt="">
+        </div>
+      {% endif %}
+      <div class="utilities">
+        {% if item.id %}
+          <span class="date">{{ item.detail }}</span>
+        {% else %}
+          <time class="date" data-date></time>
+        {% endif %}
+        <a class="language" href="{{ item.alternate }}" lang="{{ text('zh-Hant','en') }}"
+           aria-label="{{ text('繁中，切換至繁體中文','EN, switch to English') }}">{{ text('繁中','EN') }}</a>
+        <button class="night-switch" hidden aria-pressed="false" aria-label="{{ text('Night mode','夜間模式') }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="moon-icon">
+              <path d="M19.8 14.5A8.5 8.5 0 0 1 9.6 4.1a8.4 8.4 0 1 0 10.2 10.4Z"/>
+              <path d="M17 4v5m-2.5-2.5h5"/>
+            </g>
+            <g class="sun-icon">
+              <circle cx="12" cy="12" r="4.6"/>
+              <path d="M12 2v2.3M12 20v2.1M2 12h2.2M20 12h2M5 5l1.6 1.6M17.6 17.6l1.5 1.5M5 19l1.5-1.5M17.6 6.3 19 5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    {% if not item.id %}
+      {% include 'home.njk' %}
+    {% else %}
+      <article data-project="{{ item.id }}">
+        <h1>{% if item.summary %}<span aria-hidden="true" class="sketch {{ item.id }}"></span>{% endif %}{{ item.title }}</h1>
+        {% if item.subtitle %}<p class="subtitle">{{ item.subtitle }}</p>{% endif %}
+        <p>{{ item.intro }}</p>
+        {% if item.summary %}
+          {{ sample(item) }}
+        {% endif %}
+        <h2>{{ item.heading }}</h2>
+        {% for paragraph in item.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+        {% if item.summary %}
+          <a class="repository" href="{{ profile }}/{{ item.id }}" target="_blank" rel="noopener noreferrer">
+            {{ text('View on GitHub','在 GitHub 查看原始碼') }}{{ arrow() }}
+          </a>
+        {% else %}
+          <footer class="signature" lang="en">
+            Nan Chun <img src="{{ assets }}seal.svg" width="20" height="20" alt="">
+          </footer>
+        {% endif %}
+      </article>
+      {% set collection = text('Software', '作品') if item.summary else text('Writing', '寫作') %}
+      <nav class="reading-links" aria-label="{{ collection }}">
+        <a href="../#entry-{{ item.id }}">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+          {{ collection }}
+        </a>
+        {% if item.next %}
+          <a class="next" href="../{{ item.next.id }}/">
+            <span>{{ item.next.title }}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+          </a>
+        {% endif %}
+      </nav>
+      <button class="to-top" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5"/>
+          <circle class="progress" cx="8" cy="8" r="6.5" pathLength="1"/>
+        </svg>
+        {{ text('Top', '回頂端') }} ↑
+      </button>
+    {% endif %}
+  </main>
+</body>
+</html>

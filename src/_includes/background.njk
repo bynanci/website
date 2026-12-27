@@ -1,0 +1,96 @@
+{%- macro label(name, description) -%}
+  <span class="entry">
+    <span class="name">{{ name }}</span>
+    <span class="summary">{{ description }}</span>
+  </span>
+{%- endmacro -%}
+{%- macro period(start, end, startLabel, endLabel) -%}
+  <span class="meta"><time datetime="{{ start }}">{{ startLabel or start }}</time> – {% if end %}<time datetime="{{ end }}">{{ endLabel or end }}</time>{% else %}{{ text('Present','至今') }}{% endif %}</span>
+{%- endmacro -%}
+{%- set ncu = text('National Central University','國立中央大學') -%}
+
+<section id="work" class="background">
+  <h2>{{ text('Work','工作經歷') }}</h2>
+  <ul>
+    <li>
+      <details data-note="telecom">
+        <summary class="line">
+          {{ label(text('Chunghwa Telecom','中華電信'), text('Frontend Web Developer','前端網頁工程師')) }}
+          {{ period('2021-02', '', text('Feb 2021','2021 年 2 月')) }}
+        </summary>
+        <div class="notes">
+          <p class="meta">{{ text('Full-time · Da’an, Taipei','全職 · 臺北市大安區') }}</p>
+          <p>{{ text(
+            'I work on UI/UX for Chunghwa Telecom’s internal customer relationship management (CRM) system. When I redesign a screen, I start by asking what a salesperson needs to see first to decide what to do next.',
+            '我負責中華電信內部客戶關係管理（CRM）系統的 UI/UX 設計。重新設計既有介面時，我會先想，業務人員需要看到哪些資訊，才能決定下一步怎麼做？'
+          ) }}</p>
+          <p>{{ text(
+            'I design and build UI components with Vue, maintain existing features, refactor code and upgrade the front-end stack. I also plan and design AI features.',
+            '我用 Vue 設計與開發介面元件，維護既有功能，負責程式碼重構與前端技術升級。我也參與 AI 功能的設計與規劃。'
+          ) }}</p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details data-note="assistant">
+        <summary class="line">
+          {{ label(ncu, text('Research Study Assistant','研究助理')) }}
+          {{ period('2018-07', '2020-08', text('Jul 2018','2018 年 7 月'), text('Aug 2020','2020 年 8 月')) }}
+        </summary>
+        <div class="notes">
+          <p class="meta">{{ text('Graduate Institute of Network Learning Technology · Taoyuan','網路學習科技研究所 · 桃園') }}</p>
+          <p>{{ text('I worked on ', '擔任研究助理期間，我參與 ') }}<a href="https://cosci.tw/" target="_blank" rel="noopener noreferrer">CoSci{{ arrow() }}</a>{{ text(
+            ', an online learning platform, while studying how pairs of students solve problems together on screen.',
+            ' 線上學習平台的工作，也研究學生如何兩人一組，在線上討論、解題。'
+          ) }}</p>
+        </div>
+      </details>
+    </li>
+    <li>
+      <a class="line" target="_blank" rel="noopener noreferrer" href="{{ profile }}">
+        {{ label('bynanci', text('independent open-source studio','獨立開源工作室')) }}
+        <span class="meta">{{ text('Ongoing','持續中') }}</span>{{ arrow() }}
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section id="education" class="background">
+  <h2>{{ text('Education','學歷') }}</h2>
+  <div>
+    <h3 class="line">
+      <span class="name">{{ ncu }}</span>
+      <span class="meta">{{ text('Taoyuan, Taiwan','臺灣桃園') }}</span>
+    </h3>
+    <ul>
+      <li>
+        <details data-note="research">
+          <summary class="line">
+            {{ label(text('Master’s','碩士'), text('Network Learning Technology','網路學習科技研究所')) }}
+            {{ period('2018', '2020') }}
+          </summary>
+          <div class="notes research" id="research" tabindex="-1">
+            <p>{{ text(
+              'When two students solve a problem online and one points with the cursor, does the other look in the same place?',
+              '兩個人在線上解同一道題，其中一人把滑鼠游標移到某處，另一個人也會跟著看過去嗎？'
+            ) }}</p>
+            <p>{{ text(
+              'I matched eye-tracking data with conversations between students. Across different modes of collaboration, I studied how pairs guided each other’s attention and solved problems together.',
+              '我將眼動紀錄與兩人的對話互相對照，比較學生在不同合作方式下，如何引導彼此的注意力、一起找出解法。'
+            ) }}</p>
+            <p>{{ text('I conducted this research in the ', '我在 ') }}<span lang="en">Interactive Technology and Learning Lab</span>{{ text(' under the supervision of ', ' ') }}<span class="advisor">{{ text('Prof. Chen-Chung Liu.', '進行這項研究，由劉晨鐘教授指導。') }}</span></p>
+            <p class="thesis"><span class="meta">{{ text('Master’s thesis','碩士論文') }}</span>
+              <cite lang="en">The analysis of the effect of mutual attention awareness through the mouse cursor on online collaborative learning</cite>
+            </p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <div class="line">
+          {{ label(text('Bachelor’s','學士'), text('Computer Science','資訊工程學系')) }}
+          {{ period('2014', '2018') }}
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

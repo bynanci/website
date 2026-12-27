@@ -1,0 +1,99 @@
+{% macro sample(item) -%}
+{% set sceneId = item.id %}
+{% if item.id == 'open-film' %}
+  <div class="demo beats">
+    {% include 'scene.njk' %}
+    <div class="demo-head">
+      <span>{{ text('Story beats','故事節點') }}</span>
+      <output>00:00:04.12 · 24 fps</output>
+    </div>
+    <div class="switches" role="group" aria-label="{{ text('Select a story beat','選擇故事節點') }}">
+      {% for label in [text('Arrival','抵達'), text('Stillness','靜止'), text('Motion','移動'), text('Resolve','尾聲')] %}
+        <button aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+    <div class="readout" aria-live="polite">
+      <p data-time="04.12">{{ text('Three clips line up on the frame grid. Their original files stay untouched.','讓三段影片對齊影格刻度，原始檔案保持不變。') }}</p>
+      <p hidden data-time="13.06">{{ text('The room tone sits on a separate track and carries across the cut.','環境底噪放在獨立的音軌上，讓兩個鏡頭自然銜接。') }}</p>
+      <p hidden data-time="26.18">{{ text('Trim 14 frames to tighten the rhythm. The previous edit stays in the revision history.','剪掉 14 格，讓節奏更緊湊。上一版剪輯仍保留在版本紀錄裡。') }}</p>
+      <p hidden data-time="41.00">{{ text('Export the finished story as an MP4, or take the timeline into DaVinci Resolve with OpenTimelineIO.','將故事輸出成 MP4，或透過 OpenTimelineIO 把時間軸帶入 DaVinci Resolve。') }}</p>
+    </div>
+  </div>
+{% elif item.id == 'storytelling' %}
+  <div class="demo pruning">
+    <div class="demo-head">
+      <label for="level">{{ text('Editorial constraints','編輯限制') }}</label>
+      <output for="level">12 / 12</output>
+    </div>
+    <input id="level" type="range" min="1" max="3" step="1" value="1">
+    <div class="readout" aria-live="polite">
+      <div>
+        <p>{{ text('Start with twelve possible ways to tell the story. Several take the same approach.','從十二種寫法開始，其中有些切入角度相近。') }}</p>
+        <ul>{% for angle in [text('Vignette','速寫'), text('List','清單'), text('Thread','討論串'), text('Press release','新聞稿'), text('Poem','詩'), text('FAQ','常見問答'), text('Letter','書信'), text('Tutorial','教學'), text('Manifesto','宣言'), text('Memoir','回憶錄'), text('Pitch','提案'), text('Summary','摘要')] %}
+          <li>{{ angle }}</li>
+        {% endfor %}</ul>
+      </div>
+      <div hidden>
+        <p>{{ text('Keep the formats that can tell a personal story. Remove the overlapping voices.','只保留適合個人故事的形式，移除重複的語氣。') }}</p>
+        <ul><li>{{ text('Vignette','速寫') }}</li><li>{{ text('Letter','書信') }}</li><li>{{ text('Memoir','回憶錄') }}</li></ul>
+      </div>
+      <div hidden>
+        <p>{{ text('Write to one person, in the first person. A letter fits both constraints.','以第一人稱對一個人說話。書信剛好符合這兩項限制。') }}</p>
+        <ul><li>{{ text('Letter','書信') }}</li></ul>
+      </div>
+    </div>
+  </div>
+{% elif item.id == 'atelier' %}
+  <div class="demo comparison">
+    <div class="switches" role="group" aria-label="{{ text('Color studies','色彩習作') }}">
+      <button aria-pressed="true">{{ text('Paper & ink','紙與墨') }}</button>
+      <button aria-pressed="false">{{ text('Night river','夜河') }}</button>
+    </div>
+    <div class="readout" aria-live="polite">
+      {% for study in studies %}
+        <div class="{{ study.id }}" {% if not loop.first %}hidden{% endif %}>
+          {% if study.id == 'river' %}
+            <span class="study-paper"><img class="landscape" width="2172" height="724" src="{{ assets }}river.webp"
+                 alt="{{ text('Unpainted water between two ink-wash banks','兩岸之間，留白成水') }}"></span>
+            <p>{{ text('Leave the river unpainted. The gap between the train and the near bank lets the paper become water.', '河面不必塗滿。把列車和近岸之間的距離空下來，紙就成了水。') }}</p>
+          {% else %}
+            {% include 'scene.njk' %}
+            <p>{{ text('Bring the sky and the water close to the same blue. Save the gold for a few windows passing over the bridge.', '讓天空和水面靠近同一種藍。金色只留給過橋的幾扇車窗。') }}</p>
+          {% endif %}
+          <div class="pigments">
+            {% for role in study.swatches %}
+              <span style="--pigment: {{ study.colors[role] }}">{{ study.colors[role] }}</span>
+            {% endfor %}
+          </div>
+          <div class="palette-actions">
+            <a class="credit" href="{{ study.source }}" target="_blank" rel="noopener noreferrer">{{ text(study.credit, study.creditTC) }}{{ arrow() }}</a>
+            <button class="copy-css" data-copy="css-{{ study.id }}">{{ text('Copy CSS','複製 CSS') }}</button>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <pre id="css-{{ study.id }}" hidden>{{ study.css }}</pre>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% else %}
+  <div class="demo audit">
+    <div class="switches" role="group" aria-label="{{ text('Component state','元件狀態') }}">
+      {% for label in [text('Success','成功'), text('Loading','載入中'), text('Empty','空白'), text('Error','錯誤')] %}
+        <button aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+    <div class="readout" aria-live="polite">
+      <ul>
+        {% for id in ['open-film','storytelling','atelier','website-design-skill'] %}
+          <li><span class="sketch {{ id }}" aria-hidden="true"></span>{{ ['OpenFilm','Storytelling','Atelier','Website Design Skill'][loop.index0] }}</li>
+        {% endfor %}
+      </ul>
+      <div hidden aria-label="{{ text('Loading projects','正在載入作品') }}" role="img">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <p hidden>{{ text('No projects published yet.','目前還沒有公開作品。') }}</p>
+      <p hidden>{{ text('Projects couldn’t load.','無法載入作品。') }} <button class="retry">{{ text('Try again','再試一次') }}</button></p>
+    </div>
+  </div>
+{% endif %}
+{%- endmacro %}
