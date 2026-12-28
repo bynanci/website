@@ -157,35 +157,104 @@ function entries(zh) {
     },
     {
       id: 'essay-choices',
-      subtitle: t('Why quiet constraints beat infinite variations', '為什麼簡單的限制比無限變化更有力量'),
-      title: t('Reducing choices in the AI era', '在 AI 時代減少過多的選擇'),
+      subtitle: t('Why quiet constraints beat infinite variations', '我為什麼讓 Storytelling 一次只給一個建議'),
+      title: t('Reducing choices in the AI era', '我只想改一句話，怎麼多了五個版本要看？'),
       meta: t('Dec 2026', '2026 年 12 月'),
       detail: t('27 December 2026', '2026 年 12 月 27 日'),
       intro: t('When generation becomes nearly free, the bottleneck shifts from production to judgment. Every extra toggle, style preset, and unrequested variation taxes the person trying to finish real work.',
-        '當產生內容的成本趨近於零，最費力的環節就從製作移到判斷。每多一個開關、一個風格預設、一個沒人要求的版本，想把事情做完的人就得多花一分心力。'),
-      heading: t('Restraint as an interface', '把克制放進介面'),
-      paragraphs: [
-        t('A narrow, single-column page with one font size and no navigation bars works for the same reason a well-designed AI skill works. It removes forty decisions you should never have had to make, so the content carries the full weight of attention.',
-          '一頁窄窄的單欄文字，只用一種字級，省去導覽列。它和設計得宜的 AI 技能之所以好用，理由相同。那些原本就不必費心的幾十個決定消失了，注意力便能回到內容本身。'),
-        t('Across OpenFilm, Storytelling, and Atelier, the rule is identical. Absorb mechanical complexity behind deterministic checks, and hand back one clear, editable artifact.',
-          '從 OpenFilm、Storytelling 到 Atelier，我遵循同一個原則。讓可重複的檢查處理繁瑣的機械工作，再把一份清楚、可編輯的成果交還給人。')
-      ],
+        '「禮拜六晚上有要回來吃飯的，跟我講一下，我才知道要煮幾杯米。」這句話如果要傳到家族群組，我會想請 AI 幫忙改短一點。它要是回我五個版本，光是讀完，大概就比我自己改還久。'),
+      heading: t('Restraint as an interface', '要多短才算短？'),
+      paragraphs: t(
+        [
+          'A narrow, single-column page with one font size and no navigation bars works for the same reason a well-designed AI skill works. It removes forty decisions you should never have had to make, so the content carries the full weight of attention.',
+          'Across OpenFilm, Storytelling, and Atelier, the rule is identical. Absorb mechanical complexity behind deterministic checks, and hand back one clear, editable artifact.'
+        ],
+        [
+          '「週六晚餐請回報人數。」',
+          '夠短了吧。可是我又沒在幫大家訂便當。',
+          '換成「禮拜六誰要回來吃飯？我看要煮幾杯米」，我把「晚上」補回去就能傳了。照理說，第一版能用，看到這裡就夠了。偏偏底下還有四版，我一定會往下看。萬一第三版寫得更好呢？',
+          '換我來設計這個功能，第一個念頭居然是加個選單。有人想看一版，有人想看五版，讓大家自己選，多方便。',
+          '我嫌人家給我太多選擇，自己一動手，倒是先替人家加了一題。'
+        ]
+      ),
+      ...(zh ? {
+        followUp: {
+          heading: '那其他四版呢？',
+          paragraphs: [
+            '我在 Storytelling 裡的做法是先給一份能接著改的稿子。哪天我真的想比較幾種寫法，再開口要就好。',
+            '可是換成剪片呢？一支片子剪到一半，還有三件事沒處理，總不能只告訴我一件吧？',
+            'Storytelling 裡有個模擬交接的例子。粗剪的片子裡，有一段還缺個鏡頭，有張插畫也得回頭查出處。更麻煩的是，這次要交的片子跟上次審過的，可能根本是兩個版本。',
+            '假設缺的是火車進站的畫面。我一看到「缺鏡頭」就開始查時刻表，連明天幾點要到車站都算好了，才發現手上拿的是舊稿。新版早就把那段剪掉了。',
+            '所以報告最前面有一行「建議先做」。在這個例子裡，它提醒我先確認這次到底要看哪一版。往下看，缺的鏡頭、要查的插畫，還是都列在待辦清單裡。',
+            '我很喜歡這裡的一個測試。它找到第一行「建議先做」之後，還會繼續往下找。要是又找到第二行，測試就失敗了。換成沒事要處理的範例，連第一行都不該出現。',
+            '多印一行字，測試抓得出來。至於剪片的人看了這份報告，會不會真的少跑一趟，還得找人試過才知道。',
+            '有些選擇我倒是想留給你。就拿你正在看的這一頁來說，字體、行距，我可以先挑好。右上角那顆切換深淺色的按鈕，我就捨不得拿掉。我哪知道你現在是在大太陽底下看手機，還是躺在床上，旁邊的人已經睡了。',
+            '至於家裡那則訊息，最後我還是會留下「要煮幾杯米」。少了這幾個字，連我自己讀起來都覺得像在催大家報名。'
+          ]
+        },
+        draft: {
+          href: 'https://github.com/bynanci/storytelling/blob/47022ce4d938da5ae69720b2406871e5f1b91962/examples/consumer-sdk-v1/HANDOFF.zh-TW.md#L6-L26',
+          label: 'Storytelling 的粗剪交接範例'
+        },
+        source: {
+          href: 'https://github.com/bynanci/storytelling/blob/47022ce4d938da5ae69720b2406871e5f1b91962/examples/consumer-sdk-v1/tests/handoff.rs#L878-L917',
+          label: '多一行建議就過不了的測試'
+        }
+      } : {}),
     },
     {
       id: 'essay-rendering',
-      subtitle: t('Frame-tick precision without subpixel jitter', '精準對齊影格，避免次像素抖動'),
-      title: t('Deterministic rendering', '確定性算繪架構'),
+      subtitle: t('Frame-tick precision without subpixel jitter', '用半秒鐘的黑白影片，找出剪接點差一格的原因'),
+      title: t('Deterministic rendering', '明明剪在這裡，怎麼多了一格？'),
       meta: t('Nov 2026', '2026 年 11 月'),
       detail: t('November 2026', '2026 年 11 月'),
       intro: t('In desktop video editors, floating-point drift between preview playback and final FFmpeg export erodes trust faster than any missing filter. If a cut lands one frame early on export, the timeline stops feeling physical.',
-        '在桌面影片編輯器裡，浮點誤差讓預覽和 FFmpeg 輸出逐漸偏離。這比少了任何一款濾鏡都更容易讓人失去信任。只要輸出的剪接點提早一格，時間軸就不再讓人覺得踏實。'),
-      heading: t('Integer ticks over approximate seconds', '用整數刻度標記影格'),
-      paragraphs: [
-        t('At 24 frames per second, the seventh frame starts at 6/24 of a second. I can store the frame index 6 and the time base 1/24. There is no need to add a rounded duration to the previous timestamp six times.',
-          '以每秒 24 格為例，第七格從第 6/24 秒開始。我只要記下影格索引 6 和時間基準 1/24，就不必把四捨五入後的影格長度連加六次。'),
-        t('Representing every clip boundary, marker, and transition on an exact rational frame grid, paired with RGBA 4:4:4 compositing, turns preview fidelity into something we can verify frame by frame.',
-          '把片段邊界、標記和轉場都對齊精確的有理數影格刻度，再搭配 RGBA 4:4:4 合成，我們就能逐格驗證預覽是否忠實呈現輸出的結果。')
-      ],
+        '剪一個關燈的鏡頭，我想要的效果很簡單。手指按下開關，喀一聲，畫面跟著全黑。要是匯出來一看，開關響了，房間卻還亮著，我會先按暫停，用左右鍵來回看剪接點前後那兩格。'),
+      heading: t('Integer ticks over approximate seconds', '把燈換成一片白'),
+      paragraphs: t(
+        [
+          'At 24 frames per second, the seventh frame starts at 6/24 of a second. I can store the frame index 6 and the time base 1/24. There is no need to add a rounded duration to the previous timestamp six times.',
+          'Representing every clip boundary, marker, and transition on an exact rational frame grid, paired with RGBA 4:4:4 compositing, turns preview fidelity into something we can verify frame by frame.'
+        ],
+        [
+          '光看手指，很難說準開關是在哪一格按到底的。要查程式挑了哪一格，乾脆把畫面簡化到只剩兩種顏色。白的代表燈亮著，黑的代表燈熄了。',
+          '我用 FFmpeg 做了一段半秒鐘的測試片。每秒 24 格，總共 12 格，前六格全白，後六格全黑。把影片逐格讀回來，第一格黑畫面剛好從 0.25 秒開始。',
+          '平常說的第一格，在程式裡編號是 0。從這裡往後走六格，會停在編號 6，也就是整段影片的第七格。'
+        ]
+      ),
+      ...(zh ? {
+        example: {
+          caption: '剪接點前後的兩格',
+          columns: ['影格編號', '開始時間', '畫面'],
+          rows: [
+            ['5', '5/24 秒', '白'],
+            ['6', '6/24 秒', '黑']
+          ],
+          paragraphs: [
+            '如果每按一次右鍵，我就把播放時間加上 1/24 秒，按六次，應該剛好停在 0.25 秒。',
+            '我在 JavaScript 裡試了一下。最後一行把秒數乘以 24，再用 Math.floor 捨去小數，看看程式挑到哪一格。'
+          ],
+          code: 'let t = 0;\nfor (let i = 0; i < 6; i++) t += 1 / 24;\nconsole.log(Math.floor(t * 24));',
+          after: '印出來的是 5。燈還亮著。'
+        },
+        followUp: {
+          heading: '那就四捨五入啊？',
+          paragraphs: [
+            '我把最後一行拆開來看。1/24 用二進位小數寫不完，連加六次，t 是 0.24999999999999997。乘回 24，得到 5.999999999999999。只差這麼一點點，捨去小數以後，整整差了一格。',
+            '把 Math.floor 換成 Math.round，這次確實會拿到 6。可是把播放時間往回挪一毫秒，停在 0.249 秒，再試一次。',
+            '0.249 乘以 24 是 5.976。四捨五入還是 6。這下換成燈提早熄了。',
+            '如果我本來就知道播放頭停在哪一格，事情簡單多了。按一次右鍵，編號從 5 加到 6。等畫面上要顯示秒數，再拿 6 除以 24 就好。',
+            '那如果手上只有秒數呢？我把剛才連加六次的結果，還有 0.249 秒，分別傳給 OpenFilm 的 sequenceFrameAt。',
+            '這個函式會先看換算出來的數字離整數有多近。5.999999999999999 跟 6 之間只差一點浮點誤差，算 6。5.976 就沒那麼接近了，捨去小數，算 5。',
+            '這段黑白影片讓我確認了一件事，光是換算時間，程式就可能挑錯畫面。至於剪輯軟體裡的預覽跟匯出的影片有沒有對上，還得把測試片放進時間軸，在剪接點前後逐格比對。',
+            '我會先看第六格。光看第七格一片黑，哪知道燈是不是早就熄了？'
+          ]
+        },
+        source: {
+          href: 'https://github.com/bynanci/open-film/blob/621e34e048d839a6f01f00d8731d27c471854ed1/packages/core/src/timebase.ts#L116-L142',
+          label: 'OpenFilm 怎麼把秒數換成影格編號'
+        }
+      } : {}),
     },
   ];
   return { software, writing };
