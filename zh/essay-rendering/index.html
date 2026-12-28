@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>確定性算繪架構 — Nan Chun</title>
-  <meta name="description" content="在桌面影片編輯器裡，浮點誤差讓預覽和 FFmpeg 輸出逐漸偏離。這比少了任何一款濾鏡都更容易讓人失去信任。只要輸出的剪接點提早一格，時間軸就不再讓人覺得踏實。">
+  <title>明明剪在這裡，怎麼多了一格？ — Nan Chun</title>
+  <meta name="description" content="剪一個關燈的鏡頭，我想要的效果很簡單。手指按下開關，喀一聲，畫面跟著全黑。要是匯出來一看，開關響了，房間卻還亮著，我會先按暫停，用左右鍵來回看剪接點前後那兩格。">
   <meta name="author" content="Nan Chun">
   <meta name="theme-color" content="#f8f6ef">
   <link rel="alternate" hreflang="zh-Hant" href="./">
@@ -55,14 +55,41 @@
 
     
       <article data-project="essay-rendering">
-        <h1>確定性算繪架構</h1>
-        <p class="subtitle">精準對齊影格，避免次像素抖動</p>
-        <p>在桌面影片編輯器裡，浮點誤差讓預覽和 FFmpeg 輸出逐漸偏離。這比少了任何一款濾鏡都更容易讓人失去信任。只要輸出的剪接點提早一格，時間軸就不再讓人覺得踏實。</p>
+        <h1>明明剪在這裡，怎麼多了一格？</h1>
+        <p class="subtitle">用半秒鐘的黑白影片，找出剪接點差一格的原因</p>
+        <p>剪一個關燈的鏡頭，我想要的效果很簡單。手指按下開關，喀一聲，畫面跟著全黑。要是匯出來一看，開關響了，房間卻還亮著，我會先按暫停，用左右鍵來回看剪接點前後那兩格。</p>
         
-        <h2>用整數刻度標記影格</h2>
-        <p>以每秒 24 格為例，第七格從第 6/24 秒開始。我只要記下影格索引 6 和時間基準 1/24，就不必把四捨五入後的影格長度連加六次。</p><p>把片段邊界、標記和轉場都對齊精確的有理數影格刻度，再搭配 RGBA 4:4:4 合成，我們就能逐格驗證預覽是否忠實呈現輸出的結果。</p>
+        <h2>把燈換成一片白</h2>
+        <p>光看手指，很難說準開關是在哪一格按到底的。要查程式挑了哪一格，乾脆把畫面簡化到只剩兩種顏色。白的代表燈亮著，黑的代表燈熄了。</p><p>我用 FFmpeg 做了一段半秒鐘的測試片。每秒 24 格，總共 12 格，前六格全白，後六格全黑。把影片逐格讀回來，第一格黑畫面剛好從 0.25 秒開始。</p><p>平常說的第一格，在程式裡編號是 0。從這裡往後走六格，會停在編號 6，也就是整段影片的第七格。</p>
         
           
+            <table class="essay-table">
+              <caption>剪接點前後的兩格</caption>
+              <thead>
+                <tr><th scope="col">影格編號</th><th scope="col">開始時間</th><th scope="col">畫面</th></tr>
+              </thead>
+              <tbody>
+                
+                  <tr><td>5</td><td>5/24 秒</td><td>白</td></tr>
+                
+                  <tr><td>6</td><td>6/24 秒</td><td>黑</td></tr>
+                
+              </tbody>
+            </table>
+            <p>如果每按一次右鍵，我就把播放時間加上 1/24 秒，按六次，應該剛好停在 0.25 秒。</p><p>我在 JavaScript 裡試了一下。最後一行把秒數乘以 24，再用 Math.floor 捨去小數，看看程式挑到哪一格。</p>
+            <p class="essay-code"><code>let t = 0;
+for (let i = 0; i &lt; 6; i++) t += 1 / 24;
+console.log(Math.floor(t * 24));</code></p>
+            <p>印出來的是 5。燈還亮著。</p>
+          
+            <h2>那就四捨五入啊？</h2>
+            <p>我把最後一行拆開來看。1/24 用二進位小數寫不完，連加六次，t 是 0.24999999999999997。乘回 24，得到 5.999999999999999。只差這麼一點點，捨去小數以後，整整差了一格。</p><p>把 Math.floor 換成 Math.round，這次確實會拿到 6。可是把播放時間往回挪一毫秒，停在 0.249 秒，再試一次。</p><p>0.249 乘以 24 是 5.976。四捨五入還是 6。這下換成燈提早熄了。</p><p>如果我本來就知道播放頭停在哪一格，事情簡單多了。按一次右鍵，編號從 5 加到 6。等畫面上要顯示秒數，再拿 6 除以 24 就好。</p><p>那如果手上只有秒數呢？我把剛才連加六次的結果，還有 0.249 秒，分別傳給 OpenFilm 的 sequenceFrameAt。</p><p>這個函式會先看換算出來的數字離整數有多近。5.999999999999999 跟 6 之間只差一點浮點誤差，算 6。5.976 就沒那麼接近了，捨去小數，算 5。</p><p>這段黑白影片讓我確認了一件事，光是換算時間，程式就可能挑錯畫面。至於剪輯軟體裡的預覽跟匯出的影片有沒有對上，還得把測試片放進時間軸，在剪接點前後逐格比對。</p><p>我會先看第六格。光看第七格一片黑，哪知道燈是不是早就熄了？</p>
+          
+          
+            <ul class="essay-sources">
+              
+              <li><a class="repository" href="https://github.com/bynanci/open-film/blob/621e34e048d839a6f01f00d8731d27c471854ed1/packages/core/src/timebase.ts#L116-L142" target="_blank" rel="noopener noreferrer">OpenFilm 怎麼把秒數換成影格編號</a></li>
+            </ul>
           
           <footer class="signature" lang="en">
             Nan Chun <img src="../../assets/seal.svg" width="20" height="20" alt="">
