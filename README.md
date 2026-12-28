@@ -93,6 +93,12 @@ npm test
 
 ## 建置和交付
 
+[繁中網站](https://bynanci.github.io/website/zh/) · [English](https://bynanci.github.io/website/) · [查看發佈紀錄](https://github.com/bynanci/website/actions/workflows/pages.yml)
+
+[Publish website](.github/workflows/pages.yml) 在推送或合併至 `main` 時執行。它使用 `.nvmrc` 指定的 Node.js 版本及鎖定檔安裝套件，在乾淨的環境建置並執行瀏覽器測試。只有測試通過，且該提交仍是 `main` 最新版本時，才會用 `dist/` 的內容更新 `gh-pages`，保留該分支的提交歷史並移除過期頁面。
+
+GitHub Pages 的來源設為 **Deploy from a branch → gh-pages → / (root)**。工作流程會主動要求 Pages 建置，並核對發佈版本。若要重試，到 **Actions → Publish website → Run workflow** 選擇 `main`。請在 `main` 編輯網站，直接修改 `gh-pages` 的內容會在下次發佈時被取代。
+
 執行 `npm run build`，將 `dist/` 目錄內的檔案交給靜態網站主機。連結使用相對路徑，可放在網域根目錄或子目錄。若在開發期間刪除或更名頁面，請使用全新的輸出目錄建置，避免上傳舊檔。
 
 首頁的 Source 連結提供 `dist/bynanci-website.zip`。解壓縮後以瀏覽器開啟 `index.html` 即可閱讀。這份 ZIP 僅包含公開的 HTML、CSS、JavaScript、SVG、WebP 和字型授權檔。離線版會將四個字型嵌入 CSS，將匯出畫作用的紙紋與印章嵌入中英文首頁，並把頁面連結改為明確的 `index.html` 路徑。若要繼續編輯 Eleventy 範本，請使用這個儲存庫的原始檔。`dist/` 與 `preview/` 都是建置產物，不納入 Git 版本控制。
