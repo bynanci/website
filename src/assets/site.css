@@ -442,7 +442,7 @@ article .subtitle { margin: .7rem 0 1.8em; color: var(--slate); font-style: ital
 article .subtitle:lang(zh-Hant) { font-style: normal; font-size: .95em; line-height: 1.75; }
 article h2 { margin-top: 1.75em; font-weight: 510; font-size: 1.32em; line-height: 1.45; text-wrap: balance; }
 article h2:lang(zh-Hant) { letter-spacing: .065em; font-size: 1.235em; }
-article p { margin-top: 1.2em; text-wrap: pretty; }
+article p { margin-top: 1.2em; text-wrap: pretty; overflow-wrap: anywhere; }
 article h2 + p { margin-top: .65em; }
 .essay-table {
   width: 100%;
@@ -460,6 +460,7 @@ article h2 + p { margin-top: .65em; }
 .essay-table th { font-weight: 500; color: var(--slate); border-top: 1px solid var(--hairline); }
 .essay-table tbody tr:last-child { color: var(--cinnabar); }
 .essay-code {
+  white-space: pre-wrap;
   color: var(--marginalia);
   font: .9rem/1.7 ui-monospace, monospace;
   letter-spacing: normal;
